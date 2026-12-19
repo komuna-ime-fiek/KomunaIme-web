@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/termini.css">
 </head>
 <body data-faqja="radha">
   <a href="#main" class="skip-link">Kalo te përmbajtja</a>
@@ -55,17 +56,21 @@
       <div class="kontejner">
         <span class="mbikalimi">Termini</span>
         <h1 id="titulli-faqes">Radha live</h1>
-        <p>Ekrani i sallës së pritjes: numri që po shërbehet, sa veta janë para teje dhe koha e parashikuar e pritjes.</p>
+        <p>Ekrani i sallës së pritjes: numri që po shërbehet, sa veta janë në pritje dhe koha e parashikuar e pritjes.</p>
+        <p class="radha-ora"><time id="radha-ora">--:--:--</time> · <span id="radha-data"></span></p>
       </div>
     </div>
 
     <div class="kontejner seksion">
+      <p id="radha-mbyllur" class="kutia-info" hidden>Zyra është e mbyllur tani. Orari: e hënë – e premte, 08:00 – 16:00, me pushim 12:00 – 12:30.</p>
+
       <section aria-labelledby="radha-tani">
         <h2 id="radha-tani" class="sr-only">Gjendja e radhës tani</h2>
-        <div class="radha-ekrani" aria-live="polite">
-          <div class="treguesi">
-            <span class="treguesi__vlera" id="radha-numri">—</span>
+        <div class="radha-ekrani">
+          <div class="treguesi treguesi--kryesor">
             <span class="treguesi__emri">Numri që po shërbehet</span>
+            <span class="treguesi__vlera radha-numri" id="radha-numri" aria-live="polite">—</span>
+            <span class="treguesi__emri" id="radha-sporteli">—</span>
           </div>
           <div class="treguesi">
             <span class="treguesi__vlera" id="radha-pritje">—</span>
@@ -76,6 +81,8 @@
             <span class="treguesi__emri">Koha e parashikuar e pritjes</span>
           </div>
         </div>
+        <h3 class="sr-only">Sportelet</h3>
+        <ul id="radha-sportelet" class="sportelet"></ul>
       </section>
 
       <section class="seksion" aria-labelledby="radha-dites">
@@ -93,17 +100,28 @@
               </tr>
             </thead>
             <tbody id="radha-tabela">
-              <tr><td colspan="5" class="bosh">Radha mbushet nga terminet e rezervuara (Faza 2).</td></tr>
+              <tr><td colspan="5" class="bosh">Po ngarkohet…</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <div class="ne-ndertim">
-          <span class="ne-ndertim__faza">Faza 2</span>
-          <h3>Rifreskimi live</h3>
-          <p>Kur zyrtari thërret numrin tjetër në panel, ky ekran përditësohet vetë, edhe në një dritare tjetër, pa rifreskuar faqen.</p>
+      <section aria-labelledby="parashikimi">
+        <h2 id="parashikimi">Si e parashikojmë pritjen</h2>
+        <p>Për çdo shërbim, sistemi i merr kohët e shërbimeve të mëparshme. Për çdo orë të ditës llogarit medianën, dhe me regresion linear gjen si ndryshon koha gjatë ditës. Parashikimi është mesatarja e të dyjave.</p>
+        <div class="fusha fusha--e-ngushte">
+          <label for="grafiku-sherbimi">Shërbimi</label>
+          <select id="grafiku-sherbimi"></select>
         </div>
+        <figure class="grafiku">
+          <svg id="grafiku-pritjes" class="grafiku__svg" role="img" aria-labelledby="grafiku-pershkrimi"></svg>
+          <figcaption id="grafiku-pershkrimi"></figcaption>
+        </figure>
+        <ul class="legjenda">
+          <li><span class="legjenda__ngjyra grafiku__legjenda-shtylla"></span>Mediana e kohës së shërbimit në atë orë</li>
+          <li><span class="legjenda__ngjyra grafiku__legjenda-vija"></span>Vija e regresionit linear</li>
+        </ul>
+      </section>
     </div>
   </main>
 
@@ -135,8 +153,10 @@
     </div>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.7.1.min.js"><\/script>');</script>
+  <!-- 1. Provo ta ngarkosh nga CDN -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <!-- 2. Nëse dështoi, ngarko kopjen lokale -->
+  <script>window.jQuery || document.write('<script src="js/jquery-4.0.0.min.js"><\/script>');</script>
   <script src="js/storage.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/termini.js"></script>

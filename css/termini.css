@@ -1,0 +1,287 @@
+/* ==========================================================================
+   termini.css — Moduli Termini (Anëtari 1) · Fazat 2 dhe 3
+   Orët e lira, konfirmimi, terminet e mia, radha live dhe grafiku i pritjes.
+   Përdoret te termini.html, radha.html dhe paneli-zyrtarit.html.
+   ========================================================================== */
+
+.termini-kryesore,
+.termini-anesore {
+  display: grid;
+  gap: var(--h-4);
+  align-content: start;
+}
+
+/* --- Orët e lira: radio të fshehura, etiketa si butona --- */
+
+.ora {
+  position: relative;
+  display: block;
+}
+
+.ora input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ora span {
+  display: block;
+  padding: 10px 0;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--bardhe);
+  border: 1px solid #b9c2ce;
+  border-radius: var(--rrumbullakimi);
+  transition: background var(--kalimi), border-color var(--kalimi), color var(--kalimi), transform var(--kalimi);
+}
+
+.ora:hover span {
+  border-color: var(--kryesore);
+  background: var(--kryesore-lehte);
+  transform: translateY(-1px);
+}
+
+.ora input:focus-visible + span {
+  outline: 3px solid var(--paralajmerim);
+  outline-offset: 2px;
+}
+
+.ora input:checked + span {
+  background: var(--kryesore);
+  border-color: var(--kryesore);
+  color: var(--bardhe);
+}
+
+.ora input:disabled {
+  cursor: not-allowed;
+}
+
+.ora input:disabled + span,
+.ora--zene:hover span {
+  background: #eef1f5;
+  border-style: dashed;
+  border-color: #c3ccd8;
+  color: #8a94a1;
+  text-decoration: line-through;
+  transform: none;
+}
+
+.parashikimi-i-ores:not(:empty) {
+  padding: var(--h-2) 12px;
+  border-radius: var(--rrumbullakimi);
+  background: var(--kryesore-lehte);
+  color: var(--kryesore-erret);
+}
+
+/* --- Konfirmimi i rezervimit --- */
+
+.konfirmimi {
+  border-left: 4px solid var(--sukses);
+  animation: shfaqje 0.4s ease both;
+}
+
+.konfirmimi__numri {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--h-3);
+  color: var(--teksti-dyte);
+}
+
+.konfirmimi__numri strong {
+  font-size: clamp(2.5rem, 2rem + 3vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--kryesore);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Terminet e mia --- */
+
+.lista-termineve {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.termini-im {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--h-2);
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--kufiri);
+  font-size: 0.9375rem;
+}
+
+.termini-im div {
+  display: grid;
+}
+
+.termini-im span {
+  font-size: 0.875rem;
+  color: var(--teksti-dyte);
+}
+
+.statusi--ne-radhe {
+  background: var(--kryesore-lehte);
+  color: var(--kryesore);
+}
+
+/* --- Radha live --- */
+
+.radha-ora {
+  margin-top: var(--h-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--teksti);
+}
+
+.treguesi--kryesor {
+  background: linear-gradient(135deg, var(--kryesore), var(--kryesore-erret));
+  border: 0;
+  color: var(--bardhe);
+}
+
+.treguesi--kryesor .treguesi__emri {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.treguesi--kryesor .treguesi__vlera {
+  color: var(--bardhe);
+  letter-spacing: 0.01em;
+}
+
+/* Numri pulson kur thirret numri i ri */
+.radha-numri.pulso {
+  animation: pulse 0.6s ease 2;
+}
+
+.sportelet {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--h-2);
+  list-style: none;
+  padding: 0;
+  margin: var(--h-3) 0 0;
+}
+
+.sportelet li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--kufiri);
+  border-radius: var(--rrumbullakimi);
+  background: var(--bardhe);
+  color: var(--teksti-dyte);
+  transition: background var(--kalimi), border-color var(--kalimi);
+}
+
+.sportelet li.i-zene {
+  border-color: var(--kryesore);
+  background: var(--kryesore-lehte);
+  color: var(--kryesore-erret);
+}
+
+.sportelet strong {
+  font-variant-numeric: tabular-nums;
+}
+
+tbody tr.rreshti-aktiv,
+tbody tr.rreshti-aktiv:hover {
+  background: var(--kryesore-lehte);
+  font-weight: 600;
+}
+
+/* --- Grafiku i parashikimit (Faza 3) --- */
+
+.fusha--e-ngushte {
+  max-width: 360px;
+}
+
+.grafiku {
+  margin: var(--h-3) 0 var(--h-2);
+  padding: var(--h-3);
+  background: var(--bardhe);
+  border: 1px solid var(--kufiri);
+  border-radius: var(--rrumbullakimi);
+  box-shadow: var(--hije);
+}
+
+.grafiku__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.grafiku figcaption {
+  margin-top: var(--h-2);
+  font-size: 0.9375rem;
+  color: var(--teksti-dyte);
+}
+
+.grafiku__vija {
+  stroke: var(--kufiri);
+  stroke-width: 1;
+}
+
+.grafiku__teksti {
+  font-family: var(--font);
+  font-size: 12px;
+  fill: var(--teksti-dyte);
+}
+
+.grafiku__shtylla {
+  fill: #7fa6d8;
+  transition: fill var(--kalimi);
+}
+
+.grafiku__shtylla:hover {
+  fill: var(--kryesore);
+}
+
+.grafiku__regresioni {
+  stroke: var(--paralajmerim);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.grafiku__legjenda-shtylla {
+  background: #7fa6d8;
+}
+
+.grafiku__legjenda-vija {
+  background: var(--paralajmerim);
+}
+
+/* --- Paneli i zyrtarit --- */
+
+.panel-veglat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--h-3);
+  margin-bottom: var(--h-3);
+}
+
+.veprimet-rreshti {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--h-2);
+}
+
+/* Numri i terminit nuk ndahet në dy rreshta në telefon */
+#radha-tabela th,
+#zyrtari-tabela-radha th {
+  white-space: nowrap;
+}

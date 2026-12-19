@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/termini.css">
 </head>
 <body data-faqja="termini">
   <a href="#main" class="skip-link">Kalo te përmbajtja</a>
@@ -61,70 +62,94 @@
 
     <div class="kontejner seksion">
       <div class="termini-faqja">
-        <form id="forma-termini" class="forma" action="#" method="post" aria-describedby="termini-shenim">
-          <fieldset>
-            <legend>1. Shërbimi</legend>
-            <div class="fusha">
-              <label for="termini-sherbimi">Shërbimi</label>
-              <select id="termini-sherbimi" name="sherbim_id" required>
-                <option value="">Zgjidh shërbimin…</option>
-              </select>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend>2. Data dhe ora</legend>
-            <div class="fusha">
-              <label for="termini-data">Data</label>
-              <input type="date" id="termini-data" name="data" required aria-describedby="termini-data-ndihme">
-              <p id="termini-data-ndihme" class="fusha__ndihme">Vetëm ditë pune, nga sot e tutje.</p>
-            </div>
-            <div class="fusha">
-              <span class="etiketa-fushes" id="oret-etiketa">Orët e lira</span>
-              <div class="oret" id="termini-oret" role="radiogroup" aria-labelledby="oret-etiketa">
-                <p class="bosh">Orët e lira shfaqen pasi të zgjedhësh shërbimin dhe datën.</p>
-              </div>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend>3. Të dhënat e tua</legend>
-            <div class="rreshti-fushash">
+        <div class="termini-kryesore">
+          <form id="forma-termini" class="forma" action="#" method="post">
+            <fieldset>
+              <legend>1. Shërbimi</legend>
               <div class="fusha">
-                <label for="termini-emri">Emri dhe mbiemri</label>
-                <input type="text" id="termini-emri" name="emri" autocomplete="name" minlength="3" required>
+                <label for="termini-sherbimi">Shërbimi</label>
+                <select id="termini-sherbimi" name="sherbim_id" required>
+                  <option value="">Zgjidh shërbimin…</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>2. Data dhe ora</legend>
+              <div class="fusha">
+                <label for="termini-data">Data</label>
+                <input type="date" id="termini-data" name="data" required aria-describedby="termini-data-ndihme">
+                <p id="termini-data-ndihme" class="fusha__ndihme">Vetëm ditë pune, nga sot deri në 60 ditë përpara.</p>
               </div>
               <div class="fusha">
-                <label for="termini-email">Email</label>
-                <input type="email" id="termini-email" name="email" autocomplete="email" required>
+                <span class="etiketa-fushes" id="oret-etiketa">Orët e lira</span>
+                <div class="oret" id="termini-oret" role="radiogroup" aria-labelledby="oret-etiketa">
+                  <p class="bosh">Orët e lira shfaqen pasi të zgjedhësh shërbimin dhe datën.</p>
+                </div>
+                <input type="hidden" id="termini-ora" name="ora">
+                <p id="termini-parashikimi" class="fusha__ndihme parashikimi-i-ores" aria-live="polite"></p>
               </div>
-              <div class="fusha">
-                <label for="termini-telefoni">Telefoni</label>
-                <input type="tel" id="termini-telefoni" name="telefoni" autocomplete="tel" placeholder="+383 44 123 456" required>
-              </div>
-            </div>
-          </fieldset>
+            </fieldset>
 
-          <div class="veprimet-e-formes">
-            <button type="submit" class="butoni butoni--madh" disabled>Rezervo terminin</button>
-            <p id="termini-shenim" class="fusha__ndihme">Rezervimi aktivizohet në Fazën 2.</p>
+            <fieldset>
+              <legend>3. Të dhënat e tua</legend>
+              <div class="rreshti-fushash">
+                <div class="fusha">
+                  <label for="termini-emri">Emri dhe mbiemri</label>
+                  <input type="text" id="termini-emri" name="emri" autocomplete="name" minlength="3" required>
+                </div>
+                <div class="fusha">
+                  <label for="termini-email">Email</label>
+                  <input type="email" id="termini-email" name="email" autocomplete="email" required>
+                </div>
+                <div class="fusha">
+                  <label for="termini-telefoni">Telefoni</label>
+                  <input type="tel" id="termini-telefoni" name="telefoni" autocomplete="tel" placeholder="+383 44 123 456" required>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="veprimet-e-formes">
+              <button type="submit" class="butoni butoni--madh">Rezervo terminin</button>
+            </div>
+          </form>
+
+          <section id="termini-konfirmimi" class="karta konfirmimi" tabindex="-1" aria-labelledby="konfirmimi-titulli" hidden>
+            <h2 id="konfirmimi-titulli">Termini u rezervua</h2>
+            <p class="konfirmimi__numri"><span>Numri yt në radhë</span><strong data-fusha="numri">—</strong></p>
+            <dl class="te-dhenat">
+              <dt>Shërbimi</dt>
+              <dd data-fusha="sherbimi">—</dd>
+              <dt>Data dhe ora</dt>
+              <dd data-fusha="data">—</dd>
+            </dl>
+            <h3>Sill me vete</h3>
+            <ul data-fusha="dokumentet"></ul>
+            <p data-fusha="lenda" class="kutia-info" hidden></p>
+            <p class="fusha__ndihme">Termini mbahet 10 minuta pas orës së caktuar. Numrin tënd e sheh në ekranin e <a href="radha.html">radhës live</a>.</p>
+          </section>
+        </div>
+
+        <aside class="termini-anesore" aria-label="Informacione për terminin">
+          <div class="karta">
+            <h2 id="dokumentet-titulli">Dokumentet e nevojshme</h2>
+            <ul id="termini-dokumentet">
+              <li class="bosh">Zgjidh një shërbim për të parë listën.</li>
+            </ul>
+            <dl id="termini-detajet" class="te-dhenat" hidden>
+              <dt>Koha në sportel</dt>
+              <dd id="termini-kohezgjatja">—</dd>
+              <dt>Afati për vendim</dt>
+              <dd id="termini-afati">—</dd>
+            </dl>
+            <div class="kutia-info">
+              <p><strong>Kujdes:</strong> termini mbahet 10 minuta. Pastaj lirohet për qytetarin e radhës.</p>
+            </div>
           </div>
-        </form>
-
-        <aside class="karta" aria-labelledby="dokumentet-titulli">
-          <h2 id="dokumentet-titulli">Dokumentet e nevojshme</h2>
-          <ul id="termini-dokumentet">
-            <li class="bosh">Zgjidh një shërbim për të parë listën.</li>
-          </ul>
-          <dl id="termini-detajet" class="te-dhenat" hidden>
-            <dt>Koha në sportel</dt>
-            <dd id="termini-kohezgjatja">—</dd>
-            <dt>Afati për vendim</dt>
-            <dd id="termini-afati">—</dd>
-          </dl>
-          <div class="kutia-info">
-            <p><strong>Kujdes:</strong> termini mbahet 10 minuta. Pastaj lirohet për qytetarin e radhës.</p>
-          </div>
+          <section class="karta" aria-labelledby="terminet-e-mia-titulli">
+            <h2 id="terminet-e-mia-titulli">Terminet e mia</h2>
+            <ul id="terminet-e-mia" class="lista-termineve"></ul>
+          </section>
         </aside>
       </div>
     </div>
@@ -158,8 +183,10 @@
     </div>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.7.1.min.js"><\/script>');</script>
+  <!-- 1. Provo ta ngarkosh nga CDN -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <!-- 2. Nëse dështoi, ngarko kopjen lokale -->
+  <script>window.jQuery || document.write('<script src="js/jquery-4.0.0.min.js"><\/script>');</script>
   <script src="js/storage.js"></script>
   <script src="js/forma.js"></script>
   <script src="js/ui.js"></script>
