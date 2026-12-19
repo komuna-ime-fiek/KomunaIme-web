@@ -9,7 +9,20 @@
      10    Buxheti, harta, propozimet, realizimi              → Anëtari 3
      11    Voto dhe rezultatet                                → Anëtari 4
      12    Animacionet dhe preferencat e përdoruesit          → Anëtari 1
-   Breakpoint-et: min-width 768px (tablet) dhe 1024px (desktop).
+     13    Printimi (@media print, @page)                     → Anëtari 1
+   Nga Faza 2, stilet e reja të çdo moduli janë në skedarin e vet:
+     css/termini.css, lenda.css, zeri.css, voto.css, propozimet.css.
+
+   Ueb dizajni responziv si te Ligjërata 5 ("Media Queries dhe ueb dizajni
+   responziv"), mobile-first: stilet bazë janë për telefon, media queries
+   shtojnë kolona kur ekrani zgjerohet.
+     Kategoria | Gjerësia        | Media query               | Kartat
+     Mobile    | deri në 520px   | (stilet bazë)             | 1 kolonë (1fr)
+     Tablet    | 521px – 800px   | @media (min-width: 521px) | 2 kolona
+     Desktop   | mbi 800px       | @media (min-width: 801px) | 3 kolona, kolonë anësore
+   Kolonat shkruhen me repeat() dhe minmax(0, 1fr), që përmbajtja e gjatë të
+   mos shkaktojë scroll horizontal. Layout-et e faqeve në desktop përdorin
+   grid-template-areas. Printimi: @media print me @page A4 (seksioni 13).
    ========================================================================== */
 
 /* ==========================================================================
@@ -214,7 +227,7 @@ pre code {
   z-index: 100;
   background: var(--kryesore);
   color: var(--bardhe);
-  padding: var(--h-2) var(--h-3);
+  padding: 10px var(--h-3);
   border-radius: var(--rrumbullakimi);
   font-weight: 600;
   text-decoration: none;
@@ -268,9 +281,10 @@ body[data-mbrojtur]:not(.e-lejuar) main {
   color: var(--teksti-dyte);
 }
 
+/* Kartat: 1 kolonë në telefon, 2 në tablet, 3 në desktop (si te ligjërata) */
 .grid-kartash {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--h-4);
 }
 
@@ -295,13 +309,34 @@ body[data-mbrojtur]:not(.e-lejuar) main {
   align-items: center;
 }
 
-@media (min-width: 768px) {
+/* Tablet */
+@media (min-width: 521px) {
   .kontejner {
     padding-inline: var(--h-4);
   }
 
+  .grid-kartash {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Karta e fundit, kur mbetet vetëm në rresht, zë të dy kolonat */
+  .grid-kartash > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Desktop */
+@media (min-width: 801px) {
+  .grid-kartash {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid-kartash > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
   .dy-kolona {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -330,6 +365,7 @@ body[data-mbrojtur]:not(.e-lejuar) main {
   display: inline-flex;
   align-items: center;
   gap: var(--h-2);
+  min-height: 44px;
   font-weight: 700;
   font-size: 1.125rem;
   color: var(--teksti);
@@ -420,7 +456,7 @@ body[data-mbrojtur]:not(.e-lejuar) main {
 
 .menuja a:not(.butoni) {
   display: block;
-  padding: var(--h-2) var(--h-2);
+  padding: 10px var(--h-2);
   color: var(--teksti);
   font-weight: 500;
   text-decoration: none;
@@ -456,6 +492,12 @@ body[data-mbrojtur]:not(.e-lejuar) main {
   color: var(--teksti);
 }
 
+.llogaria__lidhja[aria-current="page"] .llogaria__emri {
+  color: var(--kryesore);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .llogaria__emri {
   max-width: 14ch;
   overflow: hidden;
@@ -477,7 +519,8 @@ body[data-mbrojtur]:not(.e-lejuar) main {
   animation: pulse 2s ease-in-out infinite;
 }
 
-@media (min-width: 768px) {
+/* Desktop: menyja shfaqet në rresht, butoni hamburger fshihet */
+@media (min-width: 801px) {
   .menu-butoni {
     display: none;
   }
@@ -536,8 +579,7 @@ body[data-mbrojtur]:not(.e-lejuar) main {
   list-style: none;
   margin: 0;
   padding: var(--h-2) 0;
-  overflow-x: auto;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
 }
 
 .nen-navigimi li + li {
@@ -547,7 +589,7 @@ body[data-mbrojtur]:not(.e-lejuar) main {
 .nen-navigimi a {
   display: block;
   white-space: nowrap;
-  padding: 6px 14px;
+  padding: 10px 16px;
   border-radius: 999px;
   color: var(--teksti-dyte);
   font-size: 0.9375rem;
@@ -564,6 +606,13 @@ body[data-mbrojtur]:not(.e-lejuar) main {
 .nen-navigimi a[aria-current="page"] {
   background: var(--kryesore);
   color: var(--bardhe);
+}
+
+/* Në desktop me maus mjaftojnë lidhje më të ulëta */
+@media (min-width: 801px) {
+  .nen-navigimi a {
+    padding: 6px 14px;
+  }
 }
 
 /* ==========================================================================
@@ -718,10 +767,17 @@ body[data-mbrojtur]:not(.e-lejuar) main {
   box-shadow: none;
 }
 
+/* Në telefon edhe butoni i vogël mbetet 44px që të preket lehtë me gisht */
 .butoni--vogel {
-  min-height: 36px;
+  min-height: 44px;
   padding: 6px 14px;
   font-size: 0.9375rem;
+}
+
+@media (min-width: 801px) {
+  .butoni--vogel {
+    min-height: 36px;
+  }
 }
 
 .butoni--madh {
@@ -825,6 +881,19 @@ a.karta:hover,
   align-self: flex-start;
 }
 
+/* Vetëm tablet: karta që zë dy kolona vendoset horizontalisht, foto majtas */
+@media (min-width: 521px) and (max-width: 800px) {
+  .karta-moduli:last-child:nth-child(odd) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .karta-moduli:last-child:nth-child(odd) img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
+
 .karta-moduli__momenti {
   font-size: 0.8125rem;
   font-weight: 600;
@@ -886,7 +955,10 @@ a.karta:hover,
 
 /* --- Tabelat --- */
 
+/* overflow-x: auto → shiriti i scroll-it del vetëm kur tabela s'nxë (ligjërata 5).
+   position: relative mban brenda edhe elementet absolute (p.sh. .sr-only). */
 .tabela-mbajtesi {
+  position: relative;
   overflow-x: auto;
   background: var(--bardhe);
   border: 1px solid var(--kufiri);
@@ -977,9 +1049,11 @@ tfoot td {
 
 /* --- Format --- */
 
+/* align-content: start → kur forma zgjatet në një grid me dy kolona, fushat mbeten lart */
 .forma {
   display: grid;
   gap: var(--h-4);
+  align-content: start;
 }
 
 fieldset {
@@ -990,6 +1064,7 @@ fieldset {
   background: var(--bardhe);
   display: grid;
   gap: var(--h-3);
+  align-content: start;
 }
 
 legend {
@@ -1152,7 +1227,7 @@ input[type="radio"] {
   border-left-color: var(--paralajmerim);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 521px) {
   .toasts {
     left: auto;
     right: var(--h-4);
@@ -1226,8 +1301,31 @@ input[type="radio"] {
 
 .treguesit {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--h-3);
+}
+
+@media (min-width: 521px) {
+  .treguesit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .treguesit > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Desktop: të gjithë treguesit në një rresht, me gjerësi të barabarta */
+@media (min-width: 801px) {
+  .treguesit {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .treguesit > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
 }
 
 .treguesi {
@@ -1240,7 +1338,7 @@ input[type="radio"] {
 
 .treguesi__vlera {
   display: block;
-  font-size: 1.75rem;
+  font-size: clamp(1.375rem, 1rem + 1.2vw, 1.75rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--kryesore);
@@ -1321,9 +1419,26 @@ input[type="radio"] {
   font-size: 0.9375rem;
 }
 
+/* Footer-i me zona të emërtuara (grid-template-areas, ligjërata 5) */
 .kemba__grid {
   display: grid;
   gap: var(--h-5);
+  grid-template-areas:
+    "rreth"
+    "modulet"
+    "projekti";
+}
+
+.kemba__grid > section:first-child {
+  grid-area: rreth;
+}
+
+.kemba__grid > nav {
+  grid-area: modulet;
+}
+
+.kemba__grid > section:last-child {
+  grid-area: projekti;
 }
 
 .kemba h2 {
@@ -1353,9 +1468,19 @@ input[type="radio"] {
   color: #93a3b8;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 521px) {
+  .kemba__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "rreth rreth"
+      "modulet projekti";
+  }
+}
+
+@media (min-width: 801px) {
   .kemba__grid {
     grid-template-columns: 2fr 1fr 1fr;
+    grid-template-areas: "rreth modulet projekti";
   }
 }
 
@@ -1366,6 +1491,17 @@ input[type="radio"] {
 .termini-faqja {
   display: grid;
   gap: var(--h-4);
+  grid-template-areas:
+    "forma"
+    "anesore";
+}
+
+.termini-faqja > :first-child {
+  grid-area: forma;
+}
+
+.termini-faqja > :last-child {
+  grid-area: anesore;
 }
 
 .oret {
@@ -1382,18 +1518,104 @@ input[type="radio"] {
 .radha-ekrani {
   display: grid;
   gap: var(--h-3);
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 521px) {
+  .radha-ekrani {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .radha-ekrani > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 801px) {
+  .radha-ekrani {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .radha-ekrani > :first-child {
+    grid-column: auto;
+  }
 }
 
 .radha-ekrani .treguesi__vlera {
   font-size: clamp(2.5rem, 2rem + 3vw, 4rem);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 801px) {
   .termini-faqja {
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas: "forma anesore";
     align-items: start;
   }
+}
+
+/* --- Ballina: "Komuna sot" dhe njoftimet (Faza 4) --- */
+
+.komuna-sot {
+  padding-top: var(--h-5);
+}
+
+.treguesi--lidhje {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform var(--kalimi), box-shadow var(--kalimi), border-color var(--kalimi);
+}
+
+.treguesi--lidhje:hover,
+.treguesi--lidhje:focus-visible {
+  border-color: var(--kryesore);
+  box-shadow: var(--hije-larte);
+  transform: translateY(-2px);
+}
+
+.njoftimet-e-mia {
+  margin-top: var(--h-4);
+}
+
+.njoftimet-e-mia__koka {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--h-2);
+}
+
+.njoftimet-e-mia__koka h3 {
+  margin: 0;
+}
+
+.lista-njoftimeve {
+  list-style: none;
+  margin: var(--h-2) 0 0;
+  padding: 0;
+}
+
+.lista-njoftimeve li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px var(--h-3);
+  margin: 0;
+  padding: 10px 0 10px 14px;
+  border-top: 1px solid var(--kufiri);
+  border-left: 3px solid transparent;
+  font-size: 0.9375rem;
+}
+
+.lista-njoftimeve li.njoftimi--i-ri {
+  border-left-color: var(--kryesore);
+  font-weight: 600;
+}
+
+.lista-njoftimeve time {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--teksti-dyte);
 }
 
 /* ==========================================================================
@@ -1443,9 +1665,9 @@ input[type="radio"] {
   color: var(--bardhe);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 801px) {
   .cikli {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
   .cikli li {
@@ -1471,7 +1693,7 @@ input[type="radio"] {
 
 .tabet [role="tab"] {
   flex: 1;
-  min-height: 40px;
+  min-height: 44px;
   border: 0;
   border-radius: var(--rrumbullakimi);
   background: transparent;
@@ -1525,11 +1747,19 @@ input[type="radio"] {
   background: var(--kryesore-lehte);
 }
 
+/* Në telefon dy kolona me raport 2:3 (fr + minmax), që emaili ose një shumë e
+   gjatë të mos e shtyjë kartën përtej ekranit; nga tableti emri merr sa i duhet. */
 .te-dhenat {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: var(--h-2) var(--h-4);
   margin: 0 0 var(--h-4);
+}
+
+@media (min-width: 521px) {
+  .te-dhenat {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
 }
 
 .te-dhenat dt {
@@ -1539,11 +1769,12 @@ input[type="radio"] {
 .te-dhenat dd {
   margin: 0;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 801px) {
   .hyrja-faqja {
-    grid-template-columns: 3fr 2fr;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     align-items: start;
   }
 }
@@ -1555,6 +1786,17 @@ input[type="radio"] {
 .harta-faqja {
   display: grid;
   gap: var(--h-4);
+  grid-template-areas:
+    "harta"
+    "info";
+}
+
+.harta-faqja > div {
+  grid-area: harta;
+}
+
+.harta-faqja > aside {
+  grid-area: info;
 }
 
 .harta-mbajtesi {
@@ -1648,8 +1890,9 @@ input[type="radio"] {
   margin-bottom: var(--h-3);
 }
 
+/* Kolona anësore është e ngushtë: dy kolona të barabarta, që teksti të kalojë në rresht të ri */
 .info-lagja .te-dhenat {
-  grid-template-columns: 1fr max-content;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .info-lagja .te-dhenat dd {
@@ -1677,9 +1920,10 @@ input[type="radio"] {
   font-variant-numeric: tabular-nums;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 801px) {
   .harta-faqja {
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas: "harta info";
     align-items: start;
   }
 
@@ -1697,6 +1941,11 @@ input[type="radio"] {
   display: grid;
   gap: var(--h-4);
   padding-bottom: 96px; /* hapësirë për shportën e poshtme në telefon */
+  grid-template-areas: "projektet";
+}
+
+.voto-faqja > section {
+  grid-area: projektet;
 }
 
 .voto-filtrat {
@@ -1756,8 +2005,14 @@ input[type="radio"] {
 
 .lista-projekteve {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--h-3);
+}
+
+@media (min-width: 521px) {
+  .lista-projekteve {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .karta-projekti {
@@ -1794,6 +2049,7 @@ input[type="radio"] {
 .karta-projekti__kostoja {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .karta-projekti__zgjedhja {
@@ -1935,11 +2191,16 @@ input[type="radio"] {
   color: var(--sukses-erret);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 801px) {
   .voto-faqja {
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas: "projektet shporta";
     align-items: start;
     padding-bottom: 0;
+  }
+
+  .voto-faqja > .shporta {
+    grid-area: shporta;
   }
 
   .shporta {
@@ -2020,5 +2281,69 @@ input[type="radio"] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   13. Printimi (Ligjërata 5: media types dhe @media print)
+   Në letër mbetet vetëm përmbajtja: pa header, menu, butona dhe footer.
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 1cm;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+
+  .koka,
+  .nen-navigimi,
+  .kemba,
+  .skip-link,
+  .toasts,
+  .hero__veprimet,
+  .veprimet-e-formes,
+  .butoni,
+  button {
+    display: none !important;
+  }
+
+  .hero,
+  .faqja-koka,
+  .seksion--i-bardhe {
+    background: none;
+    color: #000;
+    border: 0;
+  }
+
+  .hero h1,
+  .hero p {
+    color: #000;
+  }
+
+  .seksion {
+    padding-block: 12pt;
+  }
+
+  .karta,
+  .treguesi,
+  .tabela-mbajtesi {
+    box-shadow: none;
+    border: 1px solid #999;
+    break-inside: avoid;
+  }
+
+  /* Në letër tabela shfaqet e tëra, pa scroll */
+  .tabela-mbajtesi {
+    overflow: visible;
+  }
+
+  a {
+    color: #000;
   }
 }
