@@ -1,8 +1,8 @@
 /**
  * ui.js — Pjesët e përbashkëta të ndërfaqes në çdo faqe
- * Përgjegjës: Anëtari 1 · jQuery 3
+ * Përgjegjës: Anëtari 1 · jQuery 4
  *
- *   1. Toast-et (mesazhet e suksesit dhe të gabimit)   → KI.ui.toast()
+ *   1. Toast-et (mesazhet e suksesit dhe të gabimit)   → KI.ui.toast(), me .animate()
  *   2. Menyja hamburger në telefon (slideToggle)
  *   3. Zona e llogarisë në header dhe lidhjet sipas rolit
  *   4. Mbrojtja e faqeve sipas rolit (<body data-mbrojtur="zyrtar drejtues">)
@@ -14,9 +14,12 @@
   'use strict';
 
   if (!$) {
-    console.error('[KI] jQuery nuk u ngarkua. Kontrollo lidhjen me internetin ose js/vendor/.');
+    console.error('[KI] jQuery nuk u ngarkua. Kontrollo lidhjen me internetin ose js/jquery-4.0.0.min.js.');
     return;
   }
+
+  // Kur përdoruesi ka zgjedhur më pak lëvizje në sistem, efektet e jQuery mbarojnë menjëherë.
+  $.fx.off = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- 1. Toast-et ---------- */
 
@@ -34,10 +37,11 @@
    */
   function toast(mesazhi, lloji = 'info') {
     const $toast = $('<div class="toast"></div>').addClass(`toast--${lloji}`).text(mesazhi);
+    // Zinxhirim: hyn me animacion të personalizuar (.animate), qëndron 3 sekonda, pastaj zbehet dhe fshihet.
     $toast
       .appendTo(kontejneriIToasteve())
-      .hide()
-      .fadeIn(200)
+      .css({ opacity: 0, marginTop: 16 })
+      .animate({ opacity: 1, marginTop: 0 }, 250)
       .delay(3000)
       .fadeOut(400, () => $toast.remove());
   }
@@ -71,8 +75,8 @@
       }
     });
 
-    // Kur ekrani zgjerohet në tablet/desktop, hiq stilin që la slideToggle.
-    const desktopi = window.matchMedia('(min-width: 768px)');
+    // Kur ekrani zgjerohet në desktop, hiq stilin që la slideToggle.
+    const desktopi = window.matchMedia('(min-width: 801px)'); // i njëjti breakpoint si te style.css
     desktopi.addEventListener('change', (ngjarja) => {
       if (ngjarja.matches) {
         $menuja.removeAttr('style');
@@ -94,6 +98,8 @@
       const $lidhja = $('<a class="llogaria__lidhja" href="hyrja.html"></a>')
         .append($('<span class="llogaria__emri"></span>').text(perdoruesi.emri))
         .attr('title', `${KI.llogaria.ROLET[perdoruesi.roli]} · Llogaria ime`);
+      // Faza 6: te faqja e llogarisë, lidhja shënohet si faqja aktive
+      if (document.body.dataset.faqja === 'hyrja') $lidhja.attr('aria-current', 'page');
 
       if (paLexuara > 0) {
         $lidhja.append(
