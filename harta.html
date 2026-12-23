@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/propozimet.css">
 </head>
 <body data-faqja="harta">
   <a href="#main" class="skip-link">Kalo te përmbajtja</a>
@@ -66,13 +67,19 @@
     <div class="kontejner seksion">
       <div class="harta-faqja">
         <div>
+          <fieldset class="ngjyrosja">
+            <legend>Ngjyros lagjet sipas</legend>
+            <label><input type="radio" name="ngjyrosja" value="investimet" checked> Investimeve 2026</label>
+            <label><input type="radio" name="ngjyrosja" value="pjesemarrja"> Pjesëmarrjes në votim</label>
+            <label><input type="radio" name="ngjyrosja" value="propozimet"> Propozimeve</label>
+          </fieldset>
           <figure class="harta-mbajtesi">
             <svg id="harta-svg" class="harta" role="group" aria-label="Harta e lagjeve të Prishtinës. Zgjidh një lagje me klikim, ose me Tab dhe Enter."></svg>
-            <figcaption class="sr-only">Harta skematike e lagjeve, me ngjyrë sipas investimeve kapitale 2026.</figcaption>
+            <figcaption class="sr-only">Harta skematike e lagjeve, e ngjyrosur sipas zgjedhjes më lart.</figcaption>
           </figure>
-          <p class="sr-only">Legjenda e ngjyrave, investimet kapitale 2026:</p>
+          <p class="sr-only">Legjenda e ngjyrave:</p>
           <ul id="legjenda" class="legjenda"></ul>
-          <p class="fusha__ndihme">Harta është skematike, jo në shkallë. Ngjyra tregon investimet kapitale 2026 të projekteve që e përmendin lagjen në emër; projektet për gjithë qytetin nuk llogariten.</p>
+          <p id="harta-shenimi" class="fusha__ndihme" aria-live="polite">Harta është skematike, jo në shkallë.</p>
         </div>
 
         <aside aria-label="Të dhënat e lagjes">
@@ -87,8 +94,10 @@
               <dd data-fusha="popullsia">—</dd>
               <dt>Buxheti për votim</dt>
               <dd data-fusha="buxheti">—</dd>
-              <dt>Propozime në votim</dt>
+              <dt>Propozime</dt>
               <dd data-fusha="propozimet">—</dd>
+              <dt>Votues</dt>
+              <dd data-fusha="votuesit">—</dd>
               <dt>Investime kapitale 2026</dt>
               <dd data-fusha="investimet">—</dd>
             </dl>
@@ -129,10 +138,13 @@
     </div>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.7.1.min.js"><\/script>');</script>
+  <!-- 1. Provo ta ngarkosh nga CDN -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <!-- 2. Nëse dështoi, ngarko kopjen lokale -->
+  <script>window.jQuery || document.write('<script src="js/jquery-4.0.0.min.js"><\/script>');</script>
   <script src="js/storage.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/algoritmet.js"></script>
   <script src="js/harta.js"></script>
 </body>
 </html>
