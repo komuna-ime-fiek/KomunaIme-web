@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lenda.css">
 </head>
 <body data-faqja="lenda">
   <a href="#main" class="skip-link">Kalo te përmbajtja</a>
@@ -57,21 +58,25 @@
             <legend>Kodi i gjurmimit</legend>
             <div class="fusha">
               <label for="lenda-kodi">Kodi</label>
-              <input type="text" id="lenda-kodi" name="kodi" placeholder="KI-2026-000123" pattern="KI-[0-9]{4}-[0-9]{6}" autocomplete="off" spellcheck="false" required aria-describedby="lenda-kodi-ndihme">
+              <input type="text" id="lenda-kodi" name="kodi" placeholder="KI-2026-000123" autocomplete="off" spellcheck="false" required aria-describedby="lenda-kodi-ndihme">
               <p id="lenda-kodi-ndihme" class="fusha__ndihme">Formati: KI, viti dhe gjashtë shifra.</p>
             </div>
             <div class="veprimet-e-formes">
-              <button type="submit" class="butoni" disabled>Gjurmo</button>
-              <span class="fusha__ndihme">Kërkimi aktivizohet në Fazën 2.</span>
+              <button type="submit" class="butoni">Gjurmo</button>
             </div>
+            <p class="fusha__ndihme lenda-shembuj">Kode për demo: <span id="lenda-shembuj"></span></p>
           </fieldset>
         </form>
-        <div class="ne-ndertim">
-          <span class="ne-ndertim__faza">Faza 2</span>
-          <h3>Karta e statusit</h3>
-          <p>Pas kërkimit shfaqen drejtoria, ditët e pritjes, afati ligjor si numërim mbrapsht dhe vija kohore e çdo hapi.</p>
-        </div>
+
+        <section id="seksioni-lendet-e-mia" class="karta" aria-labelledby="lendet-e-mia-titulli" hidden>
+          <h2 id="lendet-e-mia-titulli">Lëndët e mia</h2>
+          <ul id="lendet-e-mia" class="lista-lendeve"></ul>
+        </section>
       </div>
+
+      <section id="lenda-rezultati" class="lenda-rezultati" aria-live="polite" aria-label="Statusi i lëndës" hidden>
+        <div id="lenda-karta"></div>
+      </section>
     </div>
 
     <section class="seksion seksion--i-bardhe" aria-labelledby="cikli">
@@ -117,8 +122,10 @@
     </div>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.7.1.min.js"><\/script>');</script>
+  <!-- 1. Provo ta ngarkosh nga CDN -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <!-- 2. Nëse dështoi, ngarko kopjen lokale -->
+  <script>window.jQuery || document.write('<script src="js/jquery-4.0.0.min.js"><\/script>');</script>
   <script src="js/storage.js"></script>
   <script src="js/forma.js"></script>
   <script src="js/ui.js"></script>

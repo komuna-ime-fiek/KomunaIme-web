@@ -1,0 +1,351 @@
+/* ==========================================================================
+   lenda.css — Moduli "Ku është lënda ime?" dhe panelet (Anëtari 2) · Fazat 2 dhe 3
+   Karta e statusit, numërimi mbrapsht, vija kohore, lëndët e mia, paneli.
+   Përdoret te lenda.html, paneli-zyrtarit.html dhe paneli-drejtuesve.html.
+   ========================================================================== */
+
+.statusi--ne-shqyrtim {
+  background: var(--kryesore-lehte);
+  color: var(--kryesore);
+}
+
+/* Mobile-first: në telefon kodet demo janë 44px që të preken me gisht; në desktop më të vegjël */
+.lenda-shembuj .butoni {
+  min-height: 44px;
+  padding: 2px 10px;
+  font-family: var(--font-kodi);
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 801px) {
+  .lenda-shembuj .butoni {
+    min-height: 28px;
+    padding: 2px 6px;
+  }
+}
+
+.lenda-rezultati {
+  margin-top: var(--h-5);
+}
+
+/* --- Karta e statusit --- */
+
+.karta-lenda {
+  animation: shfaqje 0.35s ease both;
+}
+
+.karta-lenda__koka {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--h-3);
+  margin-bottom: var(--h-3);
+}
+
+.karta-lenda__koka h2 {
+  margin-bottom: 0;
+}
+
+.karta-lenda__statuset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--h-2);
+}
+
+.numerimi {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--h-4);
+  padding: var(--h-3) var(--h-4);
+  border-radius: var(--rrumbullakimi);
+  background: var(--kryesore-lehte);
+}
+
+.numerimi__vlera {
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--kryesore);
+}
+
+.numerimi__pershkrimi {
+  color: var(--teksti-dyte);
+}
+
+.numerimi--vonese {
+  background: var(--gabim-lehte);
+}
+
+.numerimi--vonese .numerimi__vlera {
+  color: var(--gabim);
+}
+
+.parashikimi {
+  margin-bottom: var(--h-4);
+  padding: var(--h-3) var(--h-4);
+  border-left: 4px solid var(--paralajmerim);
+  border-radius: 0 var(--rrumbullakimi) var(--rrumbullakimi) 0;
+  background: var(--paralajmerim-lehte);
+}
+
+.parashikimi h3 {
+  margin-bottom: var(--h-1);
+  font-size: 1rem;
+}
+
+.parashikimi p {
+  margin: 0;
+}
+
+/* --- Vija kohore: :first-child dhe :last-child shënojnë fillimin dhe hapin e fundit --- */
+
+.vija-kohore {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 28px;
+}
+
+.vija-kohore::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--kufiri);
+}
+
+.vija-kohore li {
+  position: relative;
+  margin: 0 0 var(--h-3);
+}
+
+.vija-kohore li::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--kryesore);
+  border-radius: 50%;
+  background: var(--bardhe);
+}
+
+.vija-kohore li:first-child::before {
+  background: var(--kryesore);
+}
+
+.vija-kohore li:last-child {
+  margin-bottom: 0;
+}
+
+.vija-kohore li:last-child::before {
+  border-color: var(--sukses);
+  background: var(--sukses);
+  box-shadow: 0 0 0 4px var(--sukses-lehte);
+}
+
+.vija-kohore time {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--teksti-dyte);
+}
+
+.vija-kohore p {
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+}
+
+/* --- Cikli: hapat e kryer dhe hapi aktual --- */
+
+.cikli li.kryer::before {
+  background: var(--sukses);
+  color: var(--bardhe);
+}
+
+.cikli li.aktual {
+  border-color: var(--kryesore);
+  box-shadow: 0 0 0 2px var(--kryesore) inset;
+  font-weight: 600;
+}
+
+.cikli li.aktual::before {
+  background: var(--kryesore);
+  color: var(--bardhe);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+/* --- Lëndët e mia --- */
+
+.lista-lendeve {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lista-lendeve li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--h-2);
+  margin: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--kufiri);
+  font-size: 0.9375rem;
+}
+
+.lista-lendeve a {
+  display: inline-block;
+  padding-block: 10px;
+  font-family: var(--font-kodi);
+  font-weight: 600;
+}
+
+@media (min-width: 801px) {
+  .lista-lendeve a {
+    padding-block: 0;
+  }
+}
+
+/* --- Panelet --- */
+
+.fusha--e-ngushte {
+  max-width: 360px;
+}
+
+.panel-veglat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--h-3);
+  margin-bottom: var(--h-3);
+}
+
+.veprimet-rreshti {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--h-2);
+}
+
+.lende-e-re {
+  margin-bottom: var(--h-3);
+  padding: var(--h-3) var(--h-4);
+}
+
+.lende-e-re summary {
+  font-weight: 600;
+  color: var(--kryesore);
+  cursor: pointer;
+}
+
+.lende-e-re[open] summary {
+  margin-bottom: var(--h-3);
+}
+
+/* position: relative mban etiketat .sr-only brenda tabelës që lëviz horizontalisht */
+.veprimi-lendes {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 260px;
+}
+
+.veprimi-lendes select,
+.veprimi-lendes input:not([type="checkbox"]):not([type="radio"]) {
+  flex: 1 1 120px;
+  width: auto;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 801px) {
+  .veprimi-lendes select,
+  .veprimi-lendes input:not([type="checkbox"]):not([type="radio"]) {
+    min-height: 36px;
+  }
+}
+
+th small,
+td small {
+  font-weight: 400;
+  color: var(--teksti-dyte);
+}
+
+/* --- Indeksi i performancës (Faza 4) --- */
+
+.treguesi--indeksi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 4px solid var(--kryesore);
+}
+
+.treguesi--indeksi .treguesi__vlera {
+  font-variant-numeric: tabular-nums;
+}
+
+.treguesi__shenim {
+  font-size: 0.875rem;
+  color: var(--teksti-dyte);
+}
+
+.treguesi__burimi {
+  align-self: flex-start;
+  margin-top: var(--h-1);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--sfondi);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--teksti-dyte);
+}
+
+.si-llogariten {
+  margin-top: var(--h-3);
+  padding: var(--h-3) var(--h-4);
+}
+
+.si-llogariten summary {
+  font-weight: 600;
+  color: var(--kryesore);
+  cursor: pointer;
+}
+
+.si-llogariten[open] summary {
+  margin-bottom: var(--h-3);
+}
+
+.pjesemarrja {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--h-2);
+  min-width: 130px;
+}
+
+.pjesemarrja__shtylla {
+  position: relative;
+  display: inline-block;
+  width: 64px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sfondi);
+}
+
+.pjesemarrja__shtylla::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--pjesa, 0%);
+  border-radius: inherit;
+  background: var(--sukses);
+}
