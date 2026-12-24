@@ -1,0 +1,110 @@
+[
+  {
+    "id": "qendra",
+    "emri": "Qendra",
+    "popullsia": 9000,
+    "buxheti_i_ndare": 45000
+  },
+  {
+    "id": "pejton",
+    "emri": "Pejton",
+    "popullsia": 7000,
+    "buxheti_i_ndare": 40000
+  },
+  {
+    "id": "tophane",
+    "emri": "Tophane",
+    "popullsia": 9000,
+    "buxheti_i_ndare": 45000
+  },
+  {
+    "id": "kodra-e-trimave",
+    "emri": "Kodra e Trimave",
+    "popullsia": 18000,
+    "buxheti_i_ndare": 75000
+  },
+  {
+    "id": "kolovica",
+    "emri": "Kolovica",
+    "popullsia": 8000,
+    "buxheti_i_ndare": 45000
+  },
+  {
+    "id": "arberia",
+    "emri": "Arbëria",
+    "popullsia": 14000,
+    "buxheti_i_ndare": 60000
+  },
+  {
+    "id": "lakrishte",
+    "emri": "Lakrishtë",
+    "popullsia": 10000,
+    "buxheti_i_ndare": 50000
+  },
+  {
+    "id": "dardania",
+    "emri": "Dardania",
+    "popullsia": 22000,
+    "buxheti_i_ndare": 85000
+  },
+  {
+    "id": "ulpiana",
+    "emri": "Ulpiana",
+    "popullsia": 16000,
+    "buxheti_i_ndare": 70000
+  },
+  {
+    "id": "aktash",
+    "emri": "Aktash",
+    "popullsia": 8000,
+    "buxheti_i_ndare": 45000
+  },
+  {
+    "id": "velania",
+    "emri": "Velania",
+    "popullsia": 12000,
+    "buxheti_i_ndare": 55000
+  },
+  {
+    "id": "bregu-i-diellit",
+    "emri": "Bregu i Diellit",
+    "popullsia": 15000,
+    "buxheti_i_ndare": 65000
+  },
+  {
+    "id": "kalabria",
+    "emri": "Kalabria",
+    "popullsia": 14000,
+    "buxheti_i_ndare": 60000
+  },
+  {
+    "id": "mati",
+    "emri": "Mati",
+    "popullsia": 11000,
+    "buxheti_i_ndare": 55000
+  },
+  {
+    "id": "prishtina-e-re",
+    "emri": "Prishtina e Re",
+    "popullsia": 9000,
+    "buxheti_i_ndare": 45000
+  },
+  {
+    "id": "sofalia",
+    "emri": "Sofalia",
+    "popullsia": 8000,
+    "buxheti_i_ndare": 45000
+  },
+  {
+    "id": "veternik",
+    "emri": "Veternik",
+    "popullsia": 10000,
+    "buxheti_i_ndare": 50000
+  },
+  {
+    "id": "hajvalia",
+    "emri": "Hajvalia",
+    "popullsia": 12000,
+    "buxheti_i_ndare": 55000
+  }
+]
