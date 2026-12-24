@@ -10,7 +10,9 @@ Dokumentimi fillestar (14 tetor) e kishte planin në 12 javë. Tani ka mbetur ko
 | 4. Integrimi | 7–18 dhjetor | Termini → Lënda, Indeksi i performancës në panelin e drejtuesve, njoftimet mes moduleve | **Porta 3 (18 dhjetor):** platforma e plotë |
 | 5. Projekti React | 7–20 dhjetor | Faqja Voto në `react-voto/` (React me Vite + UI library) | — |
 | 6. Testimi | 14–20 dhjetor | Chrome, Firefox, telefon; lista e kontrollit e cilësisë | **Ngrirja e kodit: 20 dhjetor** |
-| 7. Prezantimi | 21–25 dhjetor | Raporti, prova e demo-s (15 minuta, të katër anëtarët) | **Demo Day: 26–30 dhjetor** |
+| 7. Prezantimi | 21–25 dhjetor | Raporti, prova e demo-s (15 minuta, të pesë anëtarët) | **Demo Day: 26–30 dhjetor** |
+
+Nga Faza 2 ekipi ka **5 anëtarë**: Gjelbrim Morina mori propozimet, hartën dhe zbulimin e dublikatave (shih `docs/faza-2-3.md`).
 
 Ligjëratat që lidhen me fazat (sipas planit mësimor): Bootstrap 5 në javën 8, JavaScript/jQuery në javën 11, React në javët 13–14.
 
@@ -39,3 +41,4 @@ Ligjëratat që lidhen me fazat (sipas planit mësimor): Bootstrap 5 në javën 
 1. **Bootstrap 5 apo Material UI?** Plani mësimor përmend "Integrimi i Bootstrap 5 & React.JS" te Projekti Praktik, ndërsa dokumentimi ynë e ka React me Material UI. Propozim: projekti React përdor **React-Bootstrap (Bootstrap 5)** në vend të MUI, që të mbulohen të dyja kërkesat. Duhet konfirmuar a mjafton kjo, apo Bootstrap kërkohet edhe në faqet kryesore.
 2. **Lead-i:** dokumentimi propozon anëtarin 2; grupi duhet ta konfirmojë.
 3. **React në repository të veçantë?** Tani planifikohet në dosjen `react-voto/` të të njëjtit repository.
+4. **Anëtari i pestë:** Gjelbrim Morina u bashkua në Fazën 2. Duhet konfirmuar që grupi me 5 anëtarë pranohet dhe a duhet përditësuar dokumentimi me ndarjen e re.

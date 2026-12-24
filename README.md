@@ -17,10 +17,11 @@ Mësimdhënëse: Prof. Ass. Dr. Dhuratë Hyseni dhe Ass. MSc. Ariana Kadriu.
 | --- | --- | --- | --- | --- |
 | 1 | Yll Jakupi | [@ylljakup1](https://github.com/ylljakup1) | Termini dhe dizajni | `index`, `termini`, `radha`, `css/style.css`, `img/`, `js/ui.js`, `js/termini.js`, `data/sherbimet.json` |
 | 2 (Lead) | Rines Kastrati | [@rineskastrati-bot](https://github.com/rineskastrati-bot) | Lënda, bërthama dhe organizimi i GitHub-it | `lenda`, `hyrja`, `paneli-zyrtarit`, `paneli-drejtuesve`, `js/storage.js`, `js/forma.js`, `js/llogaria.js`, `js/lenda.js`, `data/perdoruesit.json` |
-| 3 | Era Aliu | [@eraaliu-3](https://github.com/eraaliu-3) | Zëri i Lagjes: buxheti dhe propozimet | `buxheti`, `harta`, `propozo`, `realizimi`, `js/zeri.js`, `js/harta.js`, `data/buxheti.json`, `data/lagjet.json` |
-| 4 | Erblina Krasniqi | [@ERBLINA3](https://github.com/ERBLINA3) | Zëri i Lagjes: votimi dhe algoritmet | `voto`, `rezultatet`, `js/voto.js`, `js/algoritmet.js`, `data/propozimet.json` |
+| 3 | Era Aliu | [@eraaliu-3](https://github.com/eraaliu-3) | Zëri i Lagjes: buxheti dhe realizimi | `buxheti`, `realizimi`, `js/zeri.js`, `css/zeri.css`, `data/buxheti.json` |
+| 4 | Erblina Krasniqi | [@ERBLINA3](https://github.com/ERBLINA3) | Zëri i Lagjes: votimi dhe algoritmet | `voto`, `rezultatet`, `js/voto.js`, `js/rezultatet.js`, `js/algoritmet.js`, `data/propozimet.json` |
+| 5 | Gjelbrim Morina | (së shpejti) | Zëri i Lagjes: propozimet dhe harta (nga Faza 2) | `propozo`, `harta`, `js/propozimet.js`, `js/ngjashmeria.js`, `js/harta.js`, `css/propozimet.css`, `data/lagjet.json` |
 
-Në `css/style.css` secili ka seksionin e vet: 1–8 dhe 12 Ylli, 9 Rinesi, 10 Era, 11 Erblina.
+Në `css/style.css` secili ka seksionin e vet: 1–8 dhe 12 Ylli, 9 Rinesi, 10 Era, 11 Erblina. Nga Faza 2 stilet e reja shkojnë në skedarin CSS të modulit (`css/termini.css`, `lenda.css`, `zeri.css`, `voto.css`, `propozimet.css`). Harta dhe propozimet i bëri Era në Fazën 1; nga Faza 2 i ka Gjelbrimi.
 
 ## Si hapet projekti
 
@@ -51,19 +52,26 @@ komuna-ime/
 │   voto.html, rezultatet.html, realizimi.html        Moduli Zëri i Lagjes
 ├── paneli-zyrtarit.html, paneli-drejtuesve.html      Panelet (të mbrojtura sipas rolit)
 ├── hyrja.html                                        Hyrja, regjistrimi dhe "Llogaria ime"
-├── css/style.css            Stili i përbashkët, mobile-first, i ndarë në seksione sipas anëtarëve
+├── css/
+│   ├── style.css            Stili i përbashkët, mobile-first, i ndarë në seksione sipas anëtarëve
+│   └── termini.css, lenda.css, zeri.css, voto.css, propozimet.css   Stilet e moduleve (nga Faza 2), një skedar për anëtar
 ├── js/
 │   ├── storage.js           Bërthama: localStorage, JSON, llogaritë, hash, njoftimet, makina e gjendjeve
 │   ├── forma.js             Validimi i formave (gabimi nën fushë, aria-describedby)
 │   ├── ui.js                jQuery: menyja hamburger, toast-et, zona e llogarisë, mbrojtja e faqeve, pyetjet
 │   ├── llogaria.js          Faqja hyrja.html
-│   ├── termini.js           Termini dhe radha
-│   ├── lenda.js             Gjurmimi i lëndës (Faza 2)
-│   ├── zeri.js              Buxheti, propozimet, realizimi
+│   ├── termini.js           Termini, radha live, parashikimi i pritjes, radha në panelin e zyrtarit
+│   ├── ballina.js           Ballina: "Komuna sot" dhe njoftimet e mia
+│   ├── lenda.js             Gjurmimi i lëndës, afati, parashikimi, lëndët në panele, lënda nga termini
+│   ├── indeksi.js           Indeksi i performancës në panelin e drejtuesve
+│   ├── zeri.js              Buxheti (tab-et, Sankey, treemap, kalkulatori) dhe Realizimi
+│   ├── propozimet.js        Forma Propozo dhe vlerësimi i propozimeve në panel
+│   ├── ngjashmeria.js       Zbulimi i propozimeve të ngjashme: TF-IDF, kosinus, distanca
 │   ├── harta.js             Harta SVG e lagjeve (komponent i ripërdorshëm)
-│   ├── voto.js              Faqja Voto
-│   ├── algoritmet.js        Votimi, greedy, Equal Shares, TF-IDF (Faza 2–3)
-│   └── vendor/jquery-3.7.1.min.js   Rezervë kur CDN-ja nuk arrihet (p.sh. pa internet në prezantim)
+│   ├── voto.js              Faqja Voto: verifikimi me kod, dëftesa, modaliteti kiosk
+│   ├── rezultatet.js        Faqja Rezultatet: greedy kundër Equal Shares, lista publike, shpallja
+│   ├── algoritmet.js        Greedy, Method of Equal Shares, votat demo
+│   └── jquery-4.0.0.min.js  Rezervë lokale kur CDN-ja nuk arrihet (p.sh. pa internet në prezantim)
 ├── data/
 │   ├── sherbimet.json       Shërbimet, dokumentet e nevojshme, afatet ligjore, orari i sporteleve
 │   ├── lagjet.json          18 lagje: forma SVG, popullsia (vlerësim), buxheti i votimit
@@ -71,8 +79,9 @@ komuna-ime/
 │   ├── propozimet.json      90 propozime shembull (5 për lagje) për votimin
 │   └── perdoruesit.json     Tri llogaritë demo (vetëm hash-i i fjalëkalimit)
 ├── img/                     Logo dhe ilustrimet SVG
-├── docs/                    Plani i punës dhe udhëzuesi i fazës 1
-├── scripts/krijo-issues.sh  Krijon etiketat dhe issues në GitHub me `gh`
+├── docs/                    Plani, fazat, testimi, raporti dhe prezantimi
+├── react-voto/              Faqja Voto me React dhe Material UI (src/ dhe build/), shih react-voto/README.md
+├── scripts/                 Krijon etiketat dhe issues në GitHub me `gh` (fazat 1–2 dhe 3–7)
 └── .github/                 Shabllonet e pull-request-it dhe të issue-ve
 ```
 
@@ -87,12 +96,12 @@ Pa server nuk ka databazë. Skedarët JSON mbajnë të dhënat fillestare (vetë
 | JSON | `buxheti` | kategorite_ekonomike, burimet_e_financimit, investimet_sipas_drejtorive, projektet_kapitale |
 | localStorage | `ki_perdoruesit` | id, emri, email, roli, lagje_id, kripa, hash_fjalekalimi |
 | localStorage | `ki_njoftimet` | id, user_id, teksti, lexuar |
-| localStorage | `ki_terminet` | id, user_id, sherbim_id, data_ora, statusi |
+| localStorage | `ki_terminet` | id, user_id, sherbim_id, data, ora, numri, sporteli, koha_e_sherbimit, statusi |
 | localStorage | `ki_lendet` | id, kodi_gjurmimit, user_id, lloji, drejtoria, statusi, afati |
 | localStorage | `ki_historia_e_statuseve` | id, objekti {lloji, id}, statusi_i_vjeter, statusi_i_ri, koha, zyrtar_id, shenimi |
 | localStorage | `ki_propozimet` | id, lagje_id, titulli, pershkrimi, pika_ne_harte, kategoria, kostoja, statusi |
 | localStorage | `ki_identitetet_votimit` | hash_identiteti, lagje_id, ka_votuar |
-| localStorage | `ki_votat` | id, lagje_id, projektet, hash_defteses (pa lidhje me identitetin) |
+| localStorage | `ki_votat` | id, lagje_id, projektet, kostoja, hash_defteses, data (pa orë dhe pa lidhje me identitetin) |
 
 **Burimet:** buxheti nga [Raporti financiar buxhetor i Komunës së Prishtinës, janar–mars 2026](https://prishtina.rks-gov.net/wp-content/uploads/2026/04/1.Raporti-financiar-buxhetor-i-Komunes-se-Prishtines-janar-mars-2026-TM-1-L.pdf); dokumentet dhe afatet e shërbimeve të urbanizmit nga [Udhëzuesi për qytetarë](https://prishtinaonline.com/uploads/udhezues_per_qytetare.pdf); afati për qasje në dokumente publike nga [Instituti GAP](https://www.institutigap.org/documents/34178_QasjaDokumentePublike2.pdf). Afatet me `"afati_burimi": "demo"` janë shembuj. Harta është skematike dhe popullsia e lagjeve është vlerësim ilustrues.
 
@@ -110,18 +119,19 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 | Funksioni | Çka bën |
 | --- | --- |
-| `KI.koleksion(emri).gjithe() / gjej(id) / filtro(fn) / shto(obj) / perditeso(id, ndr) / fshi(id)` | CRUD mbi localStorage |
+| `KI.koleksion(emri).gjithe() / gjej(id) / filtro(fn) / shto(obj) / perditeso(id, ndr) / fshi(id)` | CRUD mbi localStorage (instancë e `class Koleksion`) |
+| `KI.koleksion(emri).madhesia`, `.emri` | Getter-a: sa elemente ka, emri i koleksionit |
 | `KI.llogaria.hyr(email, fj)`, `.regjistrohu({...})`, `.dil()`, `.aktual()`, `.kaRol('zyrtar')` | Llogaritë dhe rolet |
 | `KI.makina.krijo('lende', obj)` | Krijon me statusin fillestar dhe e shënon në histori |
 | `KI.makina.ndryshoStatusin('lende', id, 'ne_shqyrtim')` | Kalim i kontrolluar; njofton pronarin; hedh Error për kalim të palejuar |
 | `KI.makina.hapatEArdhshem('lende', statusi)`, `KI.makina.historia('lende', id)` | Për butonat e panelit dhe vijën kohore |
 | `KI.kodi.gjenero()` → `"KI-2026-000001"` | Kodi i gjurmimit (padStart) |
-| `KI.njoftimet.njofto(user_id, teksti)`, `.tePalexuara()` | Njoftimet |
+| `KI.njoftimet.njofto(user_id, teksti)`, `.tePalexuara()` | Njoftimet (`class Njoftimet extends Koleksion`) |
 | `KI.siguria.sha256(tekst)`, `.kodVerifikimi()` | Hash-i i identitetit dhe kodi 6-shifror i votimit |
 | `KI.format.euro(12500)` → `"12.500 €"`, `.data(d)` → `"dd.mm.yyyy"`, `.diteMes(a, b)`, `.shtoDitePune(d, n)`, `.normalizo(t)` | Datat dhe stringjet |
 | `KI.validimi.email(v)`, `.telefoni(v)`, `.kodi(v)` | Rregullat: kthejnë `''` ose mesazhin e gabimit |
 | `KI.forma.lidh(forma, rregullat, kurEshteValide)` | Validim gjatë shkrimit dhe para dërgimit |
-| `KI.ui.toast(mesazhi, 'sukses')` | Mesazh i shkurtër (jQuery) |
+| `KI.ui.toast(mesazhi, 'sukses')` | Mesazh i shkurtër (jQuery `.animate()`) |
 
 Ngjarja `ki:ndryshim` dërgohet në `window` sa herë ndryshon një koleksion, edhe kur ndryshimi vjen nga një tab tjetër (për radhën live).
 
@@ -130,20 +140,40 @@ Ngjarja `ki:ndryshim` dërgohet në `window` sa herë ndryshon një koleksion, e
 - Asnjë commit direkt në `main`: çdo detyrë punohet në branch (`feature/termini-rezervimi`, `fix/lenda-afati`) dhe hyn me pull-request.
 - Çdo PR lidhet me issue-n (`Closes #12`), ka përshkrim dhe screenshot për ndryshimet vizuale. Lead-i bën review dhe merge; PR-të e Lead-it i shqyrton një anëtar tjetër.
 - Një funksionalitet shkruhet ose i tëri me jQuery, ose i tëri me JavaScript vanilla, jo i përzier.
-- Në `style.css` secili punon në seksionin e vet (shih komentin në krye të skedarit).
+- Në `style.css` secili punon në seksionin e vet (shih komentin në krye të skedarit). Stilet e reja nga Faza 2 shkojnë në skedarin CSS të modulit tënd, që PR-të të mos kenë konflikte.
 - Para çdo merge: lista e kontrollit në shabllonin e PR-së (pa gabime në Console, pa scroll horizontal në telefon, etj.).
 
+## Dizajni responziv (Ligjërata 5)
+
+CSS-i është mobile-first, me breakpoint-et e ligjëratës. Stilet bazë janë për telefon; media queries shtojnë kolona kur ekrani zgjerohet.
+
+| Kategoria | Gjerësia | Media query | Kartat | Header-i |
+| --- | --- | --- | --- | --- |
+| Mobile | deri në 520px | (stilet bazë) | 1 kolonë | menyja hamburger |
+| Tablet | 521px – 800px | `@media (min-width: 521px)` | 2 kolona | menyja hamburger |
+| Desktop | mbi 800px | `@media (min-width: 801px)` | 3 kolona, kolonë anësore | menyja në rresht |
+
+- Kolonat shkruhen me `repeat(2, minmax(0, 1fr))`, që një tekst ose tabelë e gjatë të mos shkaktojë scroll horizontal.
+- Footer-i dhe faqet me kolonë anësore (Termini, Harta, Voto) përdorin `grid-template-areas`.
+- Tabelat e gjera janë brenda `.tabela-mbajtesi` me `overflow-x: auto`: në telefon rrëshqiten anash.
+- Butonat dhe lidhjet e menysë janë së paku 44px në telefon dhe tablet.
+- `@media print` me `@page { size: A4; margin: 1cm; }`: në letër nuk dalin header-i, menyja, butonat dhe footer-i.
+- Versioni React përdor të njëjtat breakpoint-e (`theme.js`: `sm: 521`, `md: 801`).
+
 ## Testimi në browser-a
+
+Lista e kontrollit, 16 skenarët dhe rezultatet automatike janë te [`docs/testimi.md`](docs/testimi.md). Secili shënon këtu browser-in që e testoi.
 
 | Browser-i | Pajisja | Kush teston | Data | Rezultati |
 | --- | --- | --- | --- | --- |
 | Google Chrome | Laptop | Ylli dhe Rinesi | | |
 | Mozilla Firefox | Laptop | Era | | |
 | Safari ose Chrome | Telefon | Erblina | | |
+| Microsoft Edge | Laptop | Gjelbrimi | | |
 
 ## Fazat
 
-Plani i plotë me datat dhe portat e kontrollit është te [`docs/plani.md`](docs/plani.md). Çka u bë në fazën 1 dhe si futet në GitHub: [`docs/faza-1.md`](docs/faza-1.md).
+Plani i plotë me datat dhe portat e kontrollit është te [`docs/plani.md`](docs/plani.md). Çka u bë në fazën 1 dhe si futet në GitHub: [`docs/faza-1.md`](docs/faza-1.md). Fazat 2–7 dhe kush çka ka: [`docs/fazat-2-7.md`](docs/fazat-2-7.md). Testimi: [`docs/testimi.md`](docs/testimi.md). Raporti: [`docs/raporti.md`](docs/raporti.md). Prezantimi: [`docs/prezantimi.md`](docs/prezantimi.md).
 
 ## Kufizimet e prototipit
 
