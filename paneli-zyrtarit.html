@@ -12,6 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/termini.css">
+  <link rel="stylesheet" href="css/lenda.css">
+  <link rel="stylesheet" href="css/propozimet.css">
 </head>
 <body data-faqja="paneli-zyrtarit" data-mbrojtur="zyrtar drejtues">
   <a href="#main" class="skip-link">Kalo te përmbajtja</a>
@@ -69,7 +72,7 @@
           </div>
           <div class="treguesi">
             <span class="treguesi__vlera" id="zyrtari-lendet">—</span>
-            <span class="treguesi__emri">Lëndë të caktuara</span>
+            <span class="treguesi__emri">Lëndë aktive</span>
           </div>
           <div class="treguesi">
             <span class="treguesi__vlera" id="zyrtari-propozimet">—</span>
@@ -80,20 +83,33 @@
 
       <section class="seksion" aria-labelledby="zyrtari-radha">
         <h2 id="zyrtari-radha">Radha e ditës</h2>
+        <div class="panel-veglat">
+          <div class="fusha fusha--e-ngushte">
+            <label for="zyrtari-sporteli">Sporteli im</label>
+            <select id="zyrtari-sporteli">
+              <option value="1">Sporteli 1</option>
+              <option value="2">Sporteli 2</option>
+              <option value="3">Sporteli 3</option>
+              <option value="4">Sporteli 4</option>
+            </select>
+          </div>
+          <button type="button" id="zyrtari-thirr" class="butoni">Thirr numrin tjetër</button>
+          <a class="butoni butoni--teksti" href="radha.html" target="_blank" rel="noopener">Hap ekranin e radhës</a>
+        </div>
         <div class="tabela-mbajtesi">
           <table>
-            <caption>Terminet e sotme</caption>
+            <caption>Terminet aktive të sotme</caption>
             <thead>
               <tr>
-              <th scope="col">Numri</th>
-              <th scope="col">Qytetari</th>
-              <th scope="col">Shërbimi</th>
-              <th scope="col">Ora</th>
-              <th scope="col">Veprimi</th>
+                <th scope="col">Numri</th>
+                <th scope="col">Qytetari</th>
+                <th scope="col">Shërbimi</th>
+                <th scope="col">Ora</th>
+                <th scope="col">Statusi dhe veprimi</th>
               </tr>
             </thead>
             <tbody id="zyrtari-tabela-radha">
-              <tr><td colspan="5" class="bosh">Thirrja e numrit tjetër vjen në Fazën 2.</td></tr>
+              <tr><td colspan="5" class="bosh">Po ngarkohet…</td></tr>
             </tbody>
           </table>
         </div>
@@ -101,42 +117,77 @@
 
       <section aria-labelledby="zyrtari-lendet-titulli">
         <h2 id="zyrtari-lendet-titulli">Lëndët e caktuara</h2>
+        <details class="karta lende-e-re">
+          <summary>Regjistro lëndë të re</summary>
+          <form id="forma-lende-e-re" class="forma" action="#" method="post">
+            <div class="rreshti-fushash">
+              <div class="fusha">
+                <label for="lende-e-re-lloji">Lloji i kërkesës</label>
+                <select id="lende-e-re-lloji" name="lloji" required>
+                  <option value="">Zgjidh llojin…</option>
+                </select>
+              </div>
+              <div class="fusha">
+                <label for="lende-e-re-emri">Emri i qytetarit</label>
+                <input type="text" id="lende-e-re-emri" name="emri" minlength="3" required>
+              </div>
+              <div class="fusha">
+                <label for="lende-e-re-email">Email (opsional)</label>
+                <input type="email" id="lende-e-re-email" name="email" aria-describedby="lende-e-re-email-ndihme">
+                <p id="lende-e-re-email-ndihme" class="fusha__ndihme">Nëse qytetari ka llogari, merr njoftime për çdo hap.</p>
+              </div>
+            </div>
+            <div class="veprimet-e-formes">
+              <button type="submit" class="butoni">Regjistro dhe gjenero kodin</button>
+            </div>
+            <p id="lende-e-re-kodi" class="kutia-info" role="status" hidden></p>
+          </form>
+        </details>
+        <div class="panel-veglat">
+          <div class="fusha fusha--e-ngushte">
+            <label for="lendet-filtri">Shfaq</label>
+            <select id="lendet-filtri">
+              <option value="aktive">Lëndët aktive</option>
+              <option value="te-gjitha">Të gjitha lëndët</option>
+            </select>
+          </div>
+        </div>
         <div class="tabela-mbajtesi">
           <table>
             <caption>Lëndët sipas afatit</caption>
             <thead>
               <tr>
-              <th scope="col">Kodi</th>
-              <th scope="col">Lloji</th>
-              <th scope="col">Dorëzuar</th>
-              <th scope="col">Afati</th>
-              <th scope="col">Statusi</th>
-              <th scope="col">Veprimi</th>
+                <th scope="col">Kodi</th>
+                <th scope="col">Lloji</th>
+                <th scope="col">Dorëzuar</th>
+                <th scope="col">Afati</th>
+                <th scope="col">Statusi</th>
+                <th scope="col">Hapi tjetër</th>
               </tr>
             </thead>
             <tbody id="zyrtari-tabela-lendet">
-              <tr><td colspan="6" class="bosh">Lëndët dhe kalimet e statusit vijnë në Fazën 2.</td></tr>
+              <tr><td colspan="6" class="bosh">Po ngarkohet…</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section class="seksion" aria-labelledby="zyrtari-propozimet-titulli">
-        <h2 id="zyrtari-propozimet-titulli">Vlerësimi i propozimeve</h2>
+        <h2 id="zyrtari-propozimet-titulli">Vlerësimi dhe realizimi i propozimeve</h2>
         <div class="tabela-mbajtesi">
           <table>
-            <caption>Propozimet që presin vlerësim</caption>
+            <caption>Propozimet që presin vlerësim ose realizim</caption>
             <thead>
               <tr>
-              <th scope="col">Titulli</th>
-              <th scope="col">Lagja</th>
-              <th scope="col">Kostoja</th>
-              <th scope="col">Statusi</th>
-              <th scope="col">Veprimi</th>
+                <th scope="col">Titulli</th>
+                <th scope="col">Lagja</th>
+                <th scope="col" class="numer">Kostoja</th>
+                <th scope="col">Statusi</th>
+                <th scope="col">Veprimi</th>
               </tr>
             </thead>
             <tbody id="zyrtari-tabela-propozimet">
-              <tr><td colspan="5" class="bosh">Vlerësimi i propozimeve vjen në Fazën 2.</td></tr>
+              <tr><td colspan="5" class="bosh">Po ngarkohet…</td></tr>
             </tbody>
           </table>
         </div>
@@ -172,11 +223,15 @@
     </div>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.7.1.min.js"><\/script>');</script>
+  <!-- 1. Provo ta ngarkosh nga CDN -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <!-- 2. Nëse dështoi, ngarko kopjen lokale -->
+  <script>window.jQuery || document.write('<script src="js/jquery-4.0.0.min.js"><\/script>');</script>
   <script src="js/storage.js"></script>
+  <script src="js/forma.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/termini.js"></script>
   <script src="js/lenda.js"></script>
+  <script src="js/propozimet.js"></script>
 </body>
 </html>

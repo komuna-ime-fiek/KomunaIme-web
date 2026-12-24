@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/lenda.css">
 </head>
 <body data-faqja="paneli-drejtuesve" data-mbrojtur="drejtues">
   <a href="#main" class="skip-link">Kalo te përmbajtja</a>
@@ -62,42 +63,87 @@
     <div class="kontejner seksion">
       <section aria-labelledby="indeksi">
         <h2 id="indeksi">Indeksi i performancës</h2>
-        <div class="treguesit">
-          <div class="treguesi">
-            <span class="treguesi__vlera" id="indeksi-pritja">—</span>
+        <p>Katër treguesit llogariten live nga të dhënat e tri moduleve. Ndryshojnë vetë kur zyrtari përfundon një termin, vendos një lëndë ose kur dikush voton.</p>
+        <div class="treguesit treguesit--indeksi">
+          <div class="treguesi treguesi--indeksi">
             <span class="treguesi__emri">Koha mesatare e pritjes</span>
+            <span class="treguesi__vlera" id="indeksi-pritja">—</span>
+            <span class="treguesi__shenim" id="indeksi-pritja-shenimi"></span>
+            <span class="treguesi__burimi">Termini</span>
           </div>
-          <div class="treguesi">
+          <div class="treguesi treguesi--indeksi">
+            <span class="treguesi__emri">Lëndë të vendosura brenda afatit</span>
             <span class="treguesi__vlera" id="indeksi-afati">—</span>
-            <span class="treguesi__emri">Lëndë brenda afatit</span>
+            <span class="treguesi__shenim" id="indeksi-afati-shenimi"></span>
+            <span class="treguesi__burimi">Ku është lënda ime?</span>
           </div>
-          <div class="treguesi">
-            <span class="treguesi__vlera" id="indeksi-pjesemarrja">—</span>
+          <div class="treguesi treguesi--indeksi">
             <span class="treguesi__emri">Pjesëmarrja në votim</span>
+            <span class="treguesi__vlera" id="indeksi-pjesemarrja">—</span>
+            <span class="treguesi__shenim" id="indeksi-pjesemarrja-shenimi"></span>
+            <span class="treguesi__burimi">Zëri i Lagjes</span>
           </div>
-          <div class="treguesi">
+          <div class="treguesi treguesi--indeksi">
+            <span class="treguesi__emri">Projekte fituese të realizuara</span>
             <span class="treguesi__vlera" id="indeksi-realizuara">—</span>
-            <span class="treguesi__emri">Projekte të realizuara</span>
+            <span class="treguesi__shenim" id="indeksi-realizuara-shenimi"></span>
+            <span class="treguesi__burimi">Zëri i Lagjes</span>
           </div>
         </div>
-        <p class="fusha__ndihme">Treguesit llogariten nga të dhënat e tri moduleve në Fazën 4 (Integrimi).</p>
+        <details class="karta si-llogariten">
+          <summary>Si llogariten treguesit</summary>
+          <dl class="te-dhenat">
+            <dt>Koha e pritjes</dt>
+            <dd>Mesatarja e minutave nga ora e terminit deri te thirrja në sportel, për terminet e kryera në 30 ditët e fundit.</dd>
+            <dt>Brenda afatit</dt>
+            <dd>Pjesa e lëndëve të vendosura deri në ditën e afatit ligjor, nga të gjitha lëndët e vendosura.</dd>
+            <dt>Pjesëmarrja</dt>
+            <dd>Numri i votave (pa simulimet) pjesëtuar me numrin e banorëve të lagjeve.</dd>
+            <dt>Realizimi</dt>
+            <dd>Pjesa e projekteve fituese që janë shënuar "Përfunduar".</dd>
+          </dl>
+        </details>
+      </section>
+
+      <section class="seksion" aria-labelledby="lagjet-titulli">
+        <h2 id="lagjet-titulli">Pjesëmarrja sipas lagjeve</h2>
+        <div class="tabela-mbajtesi">
+          <table>
+            <caption>Votuesit dhe propozimet sipas lagjeve</caption>
+            <thead>
+              <tr>
+                <th scope="col">Lagja</th>
+                <th scope="col" class="numer">Banorë</th>
+                <th scope="col" class="numer">Votues</th>
+                <th scope="col" class="numer">Pjesëmarrja</th>
+                <th scope="col" class="numer">Propozime</th>
+              </tr>
+            </thead>
+            <tbody id="indeksi-tabela-lagjet">
+              <tr><td colspan="5" class="bosh">Po ngarkohet…</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section class="seksion" aria-labelledby="vonesat">
-        <h2 id="vonesat">Vonesat sipas drejtorive</h2>
+        <h2 id="vonesat">Statistikat sipas drejtorive</h2>
+        <p>Lëndët aktive me vonesë, dhe sa shpejt janë vendosur lëndët e mbyllura.</p>
         <div class="tabela-mbajtesi">
           <table>
-            <caption>Lëndët me vonesë</caption>
+            <caption>Lëndët sipas drejtorive</caption>
             <thead>
               <tr>
-              <th scope="col">Drejtoria</th>
-              <th scope="col">Lëndë aktive</th>
-              <th scope="col">Me vonesë</th>
-              <th scope="col">Vonesa mesatare</th>
+                <th scope="col">Drejtoria</th>
+                <th scope="col" class="numer">Lëndë aktive</th>
+                <th scope="col" class="numer">Me vonesë</th>
+                <th scope="col" class="numer">Vonesa mesatare</th>
+                <th scope="col" class="numer">Koha mesatare e trajtimit</th>
+                <th scope="col" class="numer">Vendosur brenda afatit</th>
               </tr>
             </thead>
             <tbody id="drejtuesi-tabela-vonesat">
-              <tr><td colspan="4" class="bosh">Statistikat sipas drejtorive vijnë në Fazën 3.</td></tr>
+              <tr><td colspan="6" class="bosh">Po ngarkohet…</td></tr>
             </tbody>
           </table>
         </div>
@@ -139,9 +185,16 @@
     </div>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.7.1.min.js"><\/script>');</script>
+  <!-- 1. Provo ta ngarkosh nga CDN -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <!-- 2. Nëse dështoi, ngarko kopjen lokale -->
+  <script>window.jQuery || document.write('<script src="js/jquery-4.0.0.min.js"><\/script>');</script>
   <script src="js/storage.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/termini.js"></script>
+  <script src="js/lenda.js"></script>
+  <script src="js/zeri.js"></script>
+  <script src="js/algoritmet.js"></script>
+  <script src="js/indeksi.js"></script>
 </body>
 </html>
