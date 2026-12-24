@@ -12,9 +12,9 @@
  *   });
  *
  * Seksionet:
- *   1. localStorage           6. Njoftimet
+ *   1. localStorage           6. Njoftimet (class Njoftimet extends Koleksion)
  *   2. Skedarët JSON          7. Makina e gjendjeve
- *   3. Koleksionet            8. Kodi i gjurmimit
+ *   3. Koleksionet (class)    8. Kodi i gjurmimit
  *   4. Siguria (hash)         9. Formatimi dhe validimi
  *   5. Llogaritë             10. Nisja (seed), sinkronizimi dhe rivendosja
  */
@@ -119,54 +119,94 @@
   }
 
   /**
-   * Kthen funksionet CRUD për një koleksion.
-   *   KI.koleksion('lendet').shto({ ... })
+   * Klasa Koleksion: një listë objektesh në localStorage, me veprimet CRUD.
+   *
+   *   const lendet = KI.koleksion('lendet');   // = new KI.Koleksion('lendet')
+   *   lendet.shto({ ... });
+   *   lendet.madhesia;                          // getter: pa kllapa
+   *
+   * - #emri dhe #ruaj() janë private: nga jashtë klasës nuk arrihen.
+   * - Klasa është sintaksë mbi prototipet: metodat ruhen një herë te
+   *   Koleksion.prototype dhe i ndajnë të gjitha koleksionet:
+   *     KI.koleksion('lendet').gjithe === KI.koleksion('votat').gjithe   // true
+   *     KI.koleksion('lendet') instanceof KI.Koleksion                    // true
    */
-  function koleksion(emri) {
-    if (!KOLEKSIONET.includes(emri)) {
-      throw new Error(`Koleksion i panjohur: "${emri}". Të lejuarat: ${KOLEKSIONET.join(', ')}`);
+  class Koleksion {
+    #emri;
+
+    constructor(emri) {
+      if (!KOLEKSIONET.includes(emri)) {
+        throw new Error(`Koleksion i panjohur: "${emri}". Të lejuarat: ${KOLEKSIONET.join(', ')}`);
+      }
+      this.#emri = emri;
     }
 
-    const merr = () => lexo(emri, []);
-    const ruaj = (lista) => {
-      shkruaj(emri, lista);
-      njoftoNdryshimin(emri);
-      return lista;
-    };
+    /** Emri i koleksionit, vetëm për lexim. */
+    get emri() {
+      return this.#emri;
+    }
 
-    return {
-      gjithe: () => merr(),
-      numri: () => merr().length,
-      gjej: (id) => merr().find((objekti) => objekti.id === id) || null,
-      filtro: (kushti) => merr().filter(kushti),
+    /** Sa objekte ka koleksioni. */
+    get madhesia() {
+      return this.gjithe().length;
+    }
 
-      shto(objekti) {
-        const iRi = { id: idERe(emri), krijuar: new Date().toISOString(), ...objekti };
-        ruaj([...merr(), iRi]);
-        return iRi;
-      },
+    gjithe() {
+      return lexo(this.#emri, []);
+    }
 
-      perditeso(id, ndryshimet) {
-        let iPerditesuar = null;
-        const lista = merr().map((objekti) => {
-          if (objekti.id !== id) return objekti;
-          iPerditesuar = { ...objekti, ...ndryshimet, id };
-          return iPerditesuar;
-        });
-        if (!iPerditesuar) throw new Error(`Objekti "${id}" nuk u gjet në "${emri}".`);
-        ruaj(lista);
+    numri() {
+      return this.madhesia;
+    }
+
+    gjej(id) {
+      return this.gjithe().find((objekti) => objekti.id === id) || null;
+    }
+
+    filtro(kushti) {
+      return this.gjithe().filter(kushti);
+    }
+
+    shto(objekti) {
+      const iRi = { id: idERe(this.#emri), krijuar: new Date().toISOString(), ...objekti };
+      this.#ruaj([...this.gjithe(), iRi]);
+      return iRi;
+    }
+
+    perditeso(id, ndryshimet) {
+      let iPerditesuar = null;
+      const lista = this.gjithe().map((objekti) => {
+        if (objekti.id !== id) return objekti;
+        iPerditesuar = { ...objekti, ...ndryshimet, id };
         return iPerditesuar;
-      },
+      });
+      if (!iPerditesuar) throw new Error(`Objekti "${id}" nuk u gjet në "${this.#emri}".`);
+      this.#ruaj(lista);
+      return iPerditesuar;
+    }
 
-      fshi(id) {
-        const lista = merr();
-        const mbetja = lista.filter((objekti) => objekti.id !== id);
-        ruaj(mbetja);
-        return mbetja.length !== lista.length;
-      },
+    fshi(id) {
+      const lista = this.gjithe();
+      const mbetja = lista.filter((objekti) => objekti.id !== id);
+      this.#ruaj(mbetja);
+      return mbetja.length !== lista.length;
+    }
 
-      zevendeso: (lista) => ruaj(Array.isArray(lista) ? lista : [])
-    };
+    zevendeso(lista) {
+      return this.#ruaj(Array.isArray(lista) ? lista : []);
+    }
+
+    /** Ruan listën dhe njofton faqen (edhe tab-et e tjera) që diçka ndryshoi. */
+    #ruaj(lista) {
+      shkruaj(this.#emri, lista);
+      njoftoNdryshimin(this.#emri);
+      return lista;
+    }
+  }
+
+  /** Forma e shkurtër që përdorin modulet: KI.koleksion('lendet') */
+  function koleksion(emri) {
+    return new Koleksion(emri);
   }
 
   /* ==========================================================
@@ -353,7 +393,7 @@
     });
 
     filloSesionin(iRi);
-    njofto(iRi.id, `Mirë se erdhe, ${iRi.emri}! Llogaria jote u krijua.`);
+    njoftimet.njofto(iRi.id, `Mirë se erdhe, ${iRi.emri}! Llogaria jote u krijua.`);
     return pjesaPublike(iRi);
   }
 
@@ -395,29 +435,42 @@
      6. Njoftimet
      ========================================================== */
 
-  function njofto(user_id, teksti, lidhja = null) {
-    if (!user_id) return null;
-    return koleksion('njoftimet').shto({ user_id, teksti, lidhja, lexuar: false });
+  /**
+   * Njoftimet janë një koleksion me disa veprime shtesë. Klasa Njoftimet
+   * trashëgon nga Koleksion (extends) dhe thërret konstruktorin e prindit
+   * me super('njoftimet'). Kështu i ka gati gjithe(), shto(), zevendeso()…
+   *
+   *   KI.njoftimet instanceof KI.Koleksion   // true
+   */
+  class Njoftimet extends Koleksion {
+    constructor() {
+      super('njoftimet');
+    }
+
+    njofto(user_id, teksti, lidhja = null) {
+      if (!user_id) return null;
+      return this.shto({ user_id, teksti, lidhja, lexuar: false });
+    }
+
+    /** Njoftimet e përdoruesit të kyçur, më të rejat në krye. */
+    teMiat() {
+      const perdoruesi = aktual();
+      if (!perdoruesi) return [];
+      return this.filtro((n) => n.user_id === perdoruesi.id).sort((a, b) => b.krijuar.localeCompare(a.krijuar));
+    }
+
+    tePalexuara() {
+      return this.teMiat().filter((n) => !n.lexuar);
+    }
+
+    shenoTeLexuara() {
+      const perdoruesi = aktual();
+      if (!perdoruesi) return;
+      this.zevendeso(this.gjithe().map((n) => (n.user_id === perdoruesi.id ? { ...n, lexuar: true } : n)));
+    }
   }
 
-  function njoftimetEMia() {
-    const perdoruesi = aktual();
-    if (!perdoruesi) return [];
-    return koleksion('njoftimet')
-      .filtro((n) => n.user_id === perdoruesi.id)
-      .sort((a, b) => b.krijuar.localeCompare(a.krijuar));
-  }
-
-  function tePalexuara() {
-    return njoftimetEMia().filter((n) => !n.lexuar);
-  }
-
-  function shenoTeLexuara() {
-    const perdoruesi = aktual();
-    if (!perdoruesi) return;
-    const kol = koleksion('njoftimet');
-    kol.zevendeso(kol.gjithe().map((n) => (n.user_id === perdoruesi.id ? { ...n, lexuar: true } : n)));
-  }
+  const njoftimet = new Njoftimet();
 
   /* ==========================================================
      7. Makina e gjendjeve
@@ -547,8 +600,8 @@
     shenoNeHistori(lloji, id, objekti.statusi, statusiIRi, aktori, shenimi);
 
     if (objekti.user_id && objekti.user_id !== aktori) {
-      const emri = objekti.kodi_gjurmimit || objekti.titulli || '';
-      njofto(
+      const emri = objekti.kodi_gjurmimit || objekti.numri || objekti.titulli || '';
+      njoftimet.njofto(
         objekti.user_id,
         `${makina.emertimi} ${emri}: statusi tani është "${etiketa(lloji, statusiIRi)}".`.replace(/\s+/g, ' ')
       );
@@ -701,7 +754,7 @@
     ];
 
     for (const { koleksioni, skedari, fusha } of fillestaret) {
-      if (koleksion(koleksioni).numri() === 0) {
+      if (koleksion(koleksioni).madhesia === 0) {
         const te_dhenat = await ngarkoJSON(skedari);
         koleksion(koleksioni).zevendeso(te_dhenat[fusha]);
       }
@@ -750,7 +803,9 @@
     KOLEKSIONET,
     koleksion,
     llogaria: { ROLET, regjistrohu, hyr, dil, aktual, kaRol },
-    njoftimet: { njofto, teMiat: njoftimetEMia, tePalexuara, shenoTeLexuara },
+    njoftimet,
+    Koleksion,
+    Njoftimet,
     makina: { MAKINAT, etiketa, mundTeKaloje, hapatEArdhshem, krijo, ndryshoStatusin, historia },
     kodi: { gjenero: gjeneroKodin, iVlefshem: kodiIVlefshem, RE_KODI },
     siguria: { sha256, hashFjalekalimi, kripe, kodVerifikimi, kaWebCrypto },

@@ -1,0 +1,2 @@
+node_modules/
+# build/ ruhet në Git, që versioni React të hapet me Live Server pa npm.

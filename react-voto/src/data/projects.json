@@ -1,0 +1,822 @@
+{
+  "kategorite": {
+    "infrastrukture": "Infrastrukturë",
+    "gjelberim": "Gjelbërim",
+    "sport": "Sport",
+    "kulture": "Kulturë",
+    "arsim": "Fëmijët dhe arsimi",
+    "siguri": "Siguri"
+  },
+  "propozimet": [
+    {
+      "id": "pro-qendra-1",
+      "lagje_id": "qendra",
+      "titulli": "Stola, hije dhe çezmë në parkun e lagjes Qendra",
+      "pershkrimi": "Stola të rinj, tenda për hije dhe një çezmë me ujë të pijshëm në hapësirën e gjelbër të lagjes.",
+      "kategoria": "gjelberim",
+      "kostoja": 16000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-qendra-2",
+      "lagje_id": "qendra",
+      "titulli": "Ndriçim LED në rrugicat e lagjes Qendra",
+      "pershkrimi": "Ndriçim LED me konsum të ulët në rrugicat pa dritë, që banorët të ndihen të sigurt në mbrëmje.",
+      "kategoria": "siguri",
+      "kostoja": 14000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-qendra-3",
+      "lagje_id": "qendra",
+      "titulli": "Bibliotekë e vogël e lagjes Qendra",
+      "pershkrimi": "Raft librash i mbuluar dhe kënd leximi, ku banorët i huazojnë dhe i dhurojnë librat.",
+      "kategoria": "kulture",
+      "kostoja": 9500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-qendra-4",
+      "lagje_id": "qendra",
+      "titulli": "Vendkalime të sigurta te shkolla në lagjen Qendra",
+      "pershkrimi": "Vendkalime të ngritura, tabela dhe shirita që ngadalësojnë veturat pranë shkollës së lagjes.",
+      "kategoria": "siguri",
+      "kostoja": 9500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-qendra-5",
+      "lagje_id": "qendra",
+      "titulli": "Shteg dhe parkim për biçikleta në lagjen Qendra",
+      "pershkrimi": "Shteg i shënuar për biçikleta dhe 20 vende parkimi pranë shkollës dhe tregut të lagjes.",
+      "kategoria": "infrastrukture",
+      "kostoja": 16000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-pejton-1",
+      "lagje_id": "pejton",
+      "titulli": "Kopsht komunitar në lagjen Pejton",
+      "pershkrimi": "Parcelë e rregulluar ku banorët mbjellin perime dhe lule, me çezmë dhe depo për veglat.",
+      "kategoria": "gjelberim",
+      "kostoja": 13500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-pejton-2",
+      "lagje_id": "pejton",
+      "titulli": "Bibliotekë e vogël e lagjes Pejton",
+      "pershkrimi": "Raft librash i mbuluar dhe kënd leximi, ku banorët i huazojnë dhe i dhurojnë librat.",
+      "kategoria": "kulture",
+      "kostoja": 6000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-pejton-3",
+      "lagje_id": "pejton",
+      "titulli": "Ndriçim LED në rrugicat e lagjes Pejton",
+      "pershkrimi": "Ndriçim LED me konsum të ulët në rrugicat pa dritë, që banorët të ndihen të sigurt në mbrëmje.",
+      "kategoria": "siguri",
+      "kostoja": 27500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-pejton-4",
+      "lagje_id": "pejton",
+      "titulli": "Kënd lojërash për fëmijë në lagjen Pejton",
+      "pershkrimi": "Lodra të sigurta me sipërfaqe të butë për fëmijët 3 deri 12 vjeç, pranë shkollës ose çerdhes.",
+      "kategoria": "arsim",
+      "kostoja": 22500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-pejton-5",
+      "lagje_id": "pejton",
+      "titulli": "Fitnes në natyrë në lagjen Pejton",
+      "pershkrimi": "Pajisje për ushtrime në natyrë për të rinj dhe të moshuar, me tabela që tregojnë si përdoren.",
+      "kategoria": "sport",
+      "kostoja": 13500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-tophane-1",
+      "lagje_id": "tophane",
+      "titulli": "Stola, hije dhe çezmë në parkun e lagjes Tophane",
+      "pershkrimi": "Stola të rinj, tenda për hije dhe një çezmë me ujë të pijshëm në hapësirën e gjelbër të lagjes.",
+      "kategoria": "gjelberim",
+      "kostoja": 11500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-tophane-2",
+      "lagje_id": "tophane",
+      "titulli": "Fushë e vogël basketbolli në lagjen Tophane",
+      "pershkrimi": "Fushë me sipërfaqe gome, dy kosha dhe ndriçim, e hapur për të rinjtë deri në orën 22:00.",
+      "kategoria": "sport",
+      "kostoja": 26500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-tophane-3",
+      "lagje_id": "tophane",
+      "titulli": "Mbjellja e 100 pemëve në lagjen Tophane",
+      "pershkrimi": "Pemë me hije përgjatë rrugëve kryesore, me ujitje të siguruar për dy vitet e para.",
+      "kategoria": "gjelberim",
+      "kostoja": 11000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-tophane-4",
+      "lagje_id": "tophane",
+      "titulli": "Kënd lojërash për fëmijë në lagjen Tophane",
+      "pershkrimi": "Lodra të sigurta me sipërfaqe të butë për fëmijët 3 deri 12 vjeç, pranë shkollës ose çerdhes.",
+      "kategoria": "arsim",
+      "kostoja": 25500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-tophane-5",
+      "lagje_id": "tophane",
+      "titulli": "Shteg dhe parkim për biçikleta në lagjen Tophane",
+      "pershkrimi": "Shteg i shënuar për biçikleta dhe 20 vende parkimi pranë shkollës dhe tregut të lagjes.",
+      "kategoria": "infrastrukture",
+      "kostoja": 27000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-kodra-e-trimave-1",
+      "lagje_id": "kodra-e-trimave",
+      "titulli": "Mbjellja e 100 pemëve në lagjen Kodra e Trimave",
+      "pershkrimi": "Pemë me hije përgjatë rrugëve kryesore, me ujitje të siguruar për dy vitet e para.",
+      "kategoria": "gjelberim",
+      "kostoja": 17000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-kodra-e-trimave-2",
+      "lagje_id": "kodra-e-trimave",
+      "titulli": "Stola, hije dhe çezmë në parkun e lagjes Kodra e Trimave",
+      "pershkrimi": "Stola të rinj, tenda për hije dhe një çezmë me ujë të pijshëm në hapësirën e gjelbër të lagjes.",
+      "kategoria": "gjelberim",
+      "kostoja": 19000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-kodra-e-trimave-3",
+      "lagje_id": "kodra-e-trimave",
+      "titulli": "Rampa dhe qasje për të gjithë në lagjen Kodra e Trimave",
+      "pershkrimi": "Rampa te hyrjet e ndërtesave publike dhe te vendkalimet, që lagjja të jetë e qasshme edhe për personat me aftësi të kufizuara.",
+      "kategoria": "infrastrukture",
+      "kostoja": 15000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-kodra-e-trimave-4",
+      "lagje_id": "kodra-e-trimave",
+      "titulli": "Klasë në natyrë për shkollën e lagjes Kodra e Trimave",
+      "pershkrimi": "Hapësirë me ulëse dhe tendë, ku shkolla e lagjes mban mësim dhe aktivitete jashtë klasës.",
+      "kategoria": "arsim",
+      "kostoja": 21500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-kodra-e-trimave-5",
+      "lagje_id": "kodra-e-trimave",
+      "titulli": "Fitnes në natyrë në lagjen Kodra e Trimave",
+      "pershkrimi": "Pajisje për ushtrime në natyrë për të rinj dhe të moshuar, me tabela që tregojnë si përdoren.",
+      "kategoria": "sport",
+      "kostoja": 27000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-kolovica-1",
+      "lagje_id": "kolovica",
+      "titulli": "Bibliotekë e vogël e lagjes Kolovica",
+      "pershkrimi": "Raft librash i mbuluar dhe kënd leximi, ku banorët i huazojnë dhe i dhurojnë librat.",
+      "kategoria": "kulture",
+      "kostoja": 7000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-kolovica-2",
+      "lagje_id": "kolovica",
+      "titulli": "Kënd lojërash për fëmijë në lagjen Kolovica",
+      "pershkrimi": "Lodra të sigurta me sipërfaqe të butë për fëmijët 3 deri 12 vjeç, pranë shkollës ose çerdhes.",
+      "kategoria": "arsim",
+      "kostoja": 20500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-kolovica-3",
+      "lagje_id": "kolovica",
+      "titulli": "Fitnes në natyrë në lagjen Kolovica",
+      "pershkrimi": "Pajisje për ushtrime në natyrë për të rinj dhe të moshuar, me tabela që tregojnë si përdoren.",
+      "kategoria": "sport",
+      "kostoja": 15500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-kolovica-4",
+      "lagje_id": "kolovica",
+      "titulli": "Shteg dhe parkim për biçikleta në lagjen Kolovica",
+      "pershkrimi": "Shteg i shënuar për biçikleta dhe 20 vende parkimi pranë shkollës dhe tregut të lagjes.",
+      "kategoria": "infrastrukture",
+      "kostoja": 22500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-kolovica-5",
+      "lagje_id": "kolovica",
+      "titulli": "Rregullimi i trotuareve në lagjen Kolovica",
+      "pershkrimi": "Trotuare të reja dhe të niveluara në rrugët ku ecin më shumë fëmijë dhe të moshuar, me ulje për karroca.",
+      "kategoria": "infrastrukture",
+      "kostoja": 39000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-arberia-1",
+      "lagje_id": "arberia",
+      "titulli": "Shteg dhe parkim për biçikleta në lagjen Arbëria",
+      "pershkrimi": "Shteg i shënuar për biçikleta dhe 20 vende parkimi pranë shkollës dhe tregut të lagjes.",
+      "kategoria": "infrastrukture",
+      "kostoja": 28000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-arberia-2",
+      "lagje_id": "arberia",
+      "titulli": "Fitnes në natyrë në lagjen Arbëria",
+      "pershkrimi": "Pajisje për ushtrime në natyrë për të rinj dhe të moshuar, me tabela që tregojnë si përdoren.",
+      "kategoria": "sport",
+      "kostoja": 17000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-arberia-3",
+      "lagje_id": "arberia",
+      "titulli": "Vendkalime të sigurta te shkolla në lagjen Arbëria",
+      "pershkrimi": "Vendkalime të ngritura, tabela dhe shirita që ngadalësojnë veturat pranë shkollës së lagjes.",
+      "kategoria": "siguri",
+      "kostoja": 14500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-arberia-4",
+      "lagje_id": "arberia",
+      "titulli": "Stola, hije dhe çezmë në parkun e lagjes Arbëria",
+      "pershkrimi": "Stola të rinj, tenda për hije dhe një çezmë me ujë të pijshëm në hapësirën e gjelbër të lagjes.",
+      "kategoria": "gjelberim",
+      "kostoja": 16000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-arberia-5",
+      "lagje_id": "arberia",
+      "titulli": "Kopsht komunitar në lagjen Arbëria",
+      "pershkrimi": "Parcelë e rregulluar ku banorët mbjellin perime dhe lule, me çezmë dhe depo për veglat.",
+      "kategoria": "gjelberim",
+      "kostoja": 14000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-lakrishte-1",
+      "lagje_id": "lakrishte",
+      "titulli": "Kopsht komunitar në lagjen Lakrishtë",
+      "pershkrimi": "Parcelë e rregulluar ku banorët mbjellin perime dhe lule, me çezmë dhe depo për veglat.",
+      "kategoria": "gjelberim",
+      "kostoja": 9500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-lakrishte-2",
+      "lagje_id": "lakrishte",
+      "titulli": "Fushë e vogël basketbolli në lagjen Lakrishtë",
+      "pershkrimi": "Fushë me sipërfaqe gome, dy kosha dhe ndriçim, e hapur për të rinjtë deri në orën 22:00.",
+      "kategoria": "sport",
+      "kostoja": 37500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-lakrishte-3",
+      "lagje_id": "lakrishte",
+      "titulli": "Shteg dhe parkim për biçikleta në lagjen Lakrishtë",
+      "pershkrimi": "Shteg i shënuar për biçikleta dhe 20 vende parkimi pranë shkollës dhe tregut të lagjes.",
+      "kategoria": "infrastrukture",
+      "kostoja": 20000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-lakrishte-4",
+      "lagje_id": "lakrishte",
+      "titulli": "Vendkalime të sigurta te shkolla në lagjen Lakrishtë",
+      "pershkrimi": "Vendkalime të ngritura, tabela dhe shirita që ngadalësojnë veturat pranë shkollës së lagjes.",
+      "kategoria": "siguri",
+      "kostoja": 14000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-lakrishte-5",
+      "lagje_id": "lakrishte",
+      "titulli": "Fitnes në natyrë në lagjen Lakrishtë",
+      "pershkrimi": "Pajisje për ushtrime në natyrë për të rinj dhe të moshuar, me tabela që tregojnë si përdoren.",
+      "kategoria": "sport",
+      "kostoja": 15000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-dardania-1",
+      "lagje_id": "dardania",
+      "titulli": "Klasë në natyrë për shkollën e lagjes Dardania",
+      "pershkrimi": "Hapësirë me ulëse dhe tendë, ku shkolla e lagjes mban mësim dhe aktivitete jashtë klasës.",
+      "kategoria": "arsim",
+      "kostoja": 19000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-dardania-2",
+      "lagje_id": "dardania",
+      "titulli": "Fitnes në natyrë në lagjen Dardania",
+      "pershkrimi": "Pajisje për ushtrime në natyrë për të rinj dhe të moshuar, me tabela që tregojnë si përdoren.",
+      "kategoria": "sport",
+      "kostoja": 19000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-dardania-3",
+      "lagje_id": "dardania",
+      "titulli": "Shteg dhe parkim për biçikleta në lagjen Dardania",
+      "pershkrimi": "Shteg i shënuar për biçikleta dhe 20 vende parkimi pranë shkollës dhe tregut të lagjes.",
+      "kategoria": "infrastrukture",
+      "kostoja": 26000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-dardania-4",
+      "lagje_id": "dardania",
+      "titulli": "Ndriçim LED në rrugicat e lagjes Dardania",
+      "pershkrimi": "Ndriçim LED me konsum të ulët në rrugicat pa dritë, që banorët të ndihen të sigurt në mbrëmje.",
+      "kategoria": "siguri",
+      "kostoja": 20500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-dardania-5",
+      "lagje_id": "dardania",
+      "titulli": "Kënd lojërash për fëmijë në lagjen Dardania",
+      "pershkrimi": "Lodra të sigurta me sipërfaqe të butë për fëmijët 3 deri 12 vjeç, pranë shkollës ose çerdhes.",
+      "kategoria": "arsim",
+      "kostoja": 32000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-ulpiana-1",
+      "lagje_id": "ulpiana",
+      "titulli": "Rregullimi i trotuareve në lagjen Ulpiana",
+      "pershkrimi": "Trotuare të reja dhe të niveluara në rrugët ku ecin më shumë fëmijë dhe të moshuar, me ulje për karroca.",
+      "kategoria": "infrastrukture",
+      "kostoja": 41000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-ulpiana-2",
+      "lagje_id": "ulpiana",
+      "titulli": "Mbjellja e 100 pemëve në lagjen Ulpiana",
+      "pershkrimi": "Pemë me hije përgjatë rrugëve kryesore, me ujitje të siguruar për dy vitet e para.",
+      "kategoria": "gjelberim",
+      "kostoja": 11500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-ulpiana-3",
+      "lagje_id": "ulpiana",
+      "titulli": "Rampa dhe qasje për të gjithë në lagjen Ulpiana",
+      "pershkrimi": "Rampa te hyrjet e ndërtesave publike dhe te vendkalimet, që lagjja të jetë e qasshme edhe për personat me aftësi të kufizuara.",
+      "kategoria": "infrastrukture",
+      "kostoja": 8000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-ulpiana-4",
+      "lagje_id": "ulpiana",
+      "titulli": "Kënd lojërash për fëmijë në lagjen Ulpiana",
+      "pershkrimi": "Lodra të sigurta me sipërfaqe të butë për fëmijët 3 deri 12 vjeç, pranë shkollës ose çerdhes.",
+      "kategoria": "arsim",
+      "kostoja": 26500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-ulpiana-5",
+      "lagje_id": "ulpiana",
+      "titulli": "Vendkalime të sigurta te shkolla në lagjen Ulpiana",
+      "pershkrimi": "Vendkalime të ngritura, tabela dhe shirita që ngadalësojnë veturat pranë shkollës së lagjes.",
+      "kategoria": "siguri",
+      "kostoja": 15000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-aktash-1",
+      "lagje_id": "aktash",
+      "titulli": "Ndriçim LED në rrugicat e lagjes Aktash",
+      "pershkrimi": "Ndriçim LED me konsum të ulët në rrugicat pa dritë, që banorët të ndihen të sigurt në mbrëmje.",
+      "kategoria": "siguri",
+      "kostoja": 16000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-aktash-2",
+      "lagje_id": "aktash",
+      "titulli": "Kënd lojërash për fëmijë në lagjen Aktash",
+      "pershkrimi": "Lodra të sigurta me sipërfaqe të butë për fëmijët 3 deri 12 vjeç, pranë shkollës ose çerdhes.",
+      "kategoria": "arsim",
+      "kostoja": 22500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-aktash-3",
+      "lagje_id": "aktash",
+      "titulli": "Kopsht komunitar në lagjen Aktash",
+      "pershkrimi": "Parcelë e rregulluar ku banorët mbjellin perime dhe lule, me çezmë dhe depo për veglat.",
+      "kategoria": "gjelberim",
+      "kostoja": 12500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-aktash-4",
+      "lagje_id": "aktash",
+      "titulli": "Mbjellja e 100 pemëve në lagjen Aktash",
+      "pershkrimi": "Pemë me hije përgjatë rrugëve kryesore, me ujitje të siguruar për dy vitet e para.",
+      "kategoria": "gjelberim",
+      "kostoja": 11000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-aktash-5",
+      "lagje_id": "aktash",
+      "titulli": "Fushë e vogël basketbolli në lagjen Aktash",
+      "pershkrimi": "Fushë me sipërfaqe gome, dy kosha dhe ndriçim, e hapur për të rinjtë deri në orën 22:00.",
+      "kategoria": "sport",
+      "kostoja": 31500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-velania-1",
+      "lagje_id": "velania",
+      "titulli": "Vendkalime të sigurta te shkolla në lagjen Velania",
+      "pershkrimi": "Vendkalime të ngritura, tabela dhe shirita që ngadalësojnë veturat pranë shkollës së lagjes.",
+      "kategoria": "siguri",
+      "kostoja": 14500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-velania-2",
+      "lagje_id": "velania",
+      "titulli": "Fitnes në natyrë në lagjen Velania",
+      "pershkrimi": "Pajisje për ushtrime në natyrë për të rinj dhe të moshuar, me tabela që tregojnë si përdoren.",
+      "kategoria": "sport",
+      "kostoja": 19500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-velania-3",
+      "lagje_id": "velania",
+      "titulli": "Rregullimi i trotuareve në lagjen Velania",
+      "pershkrimi": "Trotuare të reja dhe të niveluara në rrugët ku ecin më shumë fëmijë dhe të moshuar, me ulje për karroca.",
+      "kategoria": "infrastrukture",
+      "kostoja": 30500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-velania-4",
+      "lagje_id": "velania",
+      "titulli": "Kopsht komunitar në lagjen Velania",
+      "pershkrimi": "Parcelë e rregulluar ku banorët mbjellin perime dhe lule, me çezmë dhe depo për veglat.",
+      "kategoria": "gjelberim",
+      "kostoja": 8500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-velania-5",
+      "lagje_id": "velania",
+      "titulli": "Fushë e vogël basketbolli në lagjen Velania",
+      "pershkrimi": "Fushë me sipërfaqe gome, dy kosha dhe ndriçim, e hapur për të rinjtë deri në orën 22:00.",
+      "kategoria": "sport",
+      "kostoja": 32000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-bregu-i-diellit-1",
+      "lagje_id": "bregu-i-diellit",
+      "titulli": "Rampa dhe qasje për të gjithë në lagjen Bregu i Diellit",
+      "pershkrimi": "Rampa te hyrjet e ndërtesave publike dhe te vendkalimet, që lagjja të jetë e qasshme edhe për personat me aftësi të kufizuara.",
+      "kategoria": "infrastrukture",
+      "kostoja": 14000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-bregu-i-diellit-2",
+      "lagje_id": "bregu-i-diellit",
+      "titulli": "Ndriçim LED në rrugicat e lagjes Bregu i Diellit",
+      "pershkrimi": "Ndriçim LED me konsum të ulët në rrugicat pa dritë, që banorët të ndihen të sigurt në mbrëmje.",
+      "kategoria": "siguri",
+      "kostoja": 20000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-bregu-i-diellit-3",
+      "lagje_id": "bregu-i-diellit",
+      "titulli": "Skenë e hapur për ngjarje në lagjen Bregu i Diellit",
+      "pershkrimi": "Skenë e vogël me ndriçim për koncerte, shfaqje të fëmijëve dhe takime të banorëve.",
+      "kategoria": "kulture",
+      "kostoja": 16500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-bregu-i-diellit-4",
+      "lagje_id": "bregu-i-diellit",
+      "titulli": "Shteg dhe parkim për biçikleta në lagjen Bregu i Diellit",
+      "pershkrimi": "Shteg i shënuar për biçikleta dhe 20 vende parkimi pranë shkollës dhe tregut të lagjes.",
+      "kategoria": "infrastrukture",
+      "kostoja": 31500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-bregu-i-diellit-5",
+      "lagje_id": "bregu-i-diellit",
+      "titulli": "Fushë e vogël basketbolli në lagjen Bregu i Diellit",
+      "pershkrimi": "Fushë me sipërfaqe gome, dy kosha dhe ndriçim, e hapur për të rinjtë deri në orën 22:00.",
+      "kategoria": "sport",
+      "kostoja": 32500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-kalabria-1",
+      "lagje_id": "kalabria",
+      "titulli": "Klasë në natyrë për shkollën e lagjes Kalabria",
+      "pershkrimi": "Hapësirë me ulëse dhe tendë, ku shkolla e lagjes mban mësim dhe aktivitete jashtë klasës.",
+      "kategoria": "arsim",
+      "kostoja": 13500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-kalabria-2",
+      "lagje_id": "kalabria",
+      "titulli": "Kopsht komunitar në lagjen Kalabria",
+      "pershkrimi": "Parcelë e rregulluar ku banorët mbjellin perime dhe lule, me çezmë dhe depo për veglat.",
+      "kategoria": "gjelberim",
+      "kostoja": 13500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-kalabria-3",
+      "lagje_id": "kalabria",
+      "titulli": "Skenë e hapur për ngjarje në lagjen Kalabria",
+      "pershkrimi": "Skenë e vogël me ndriçim për koncerte, shfaqje të fëmijëve dhe takime të banorëve.",
+      "kategoria": "kulture",
+      "kostoja": 24500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-kalabria-4",
+      "lagje_id": "kalabria",
+      "titulli": "Fushë e vogël basketbolli në lagjen Kalabria",
+      "pershkrimi": "Fushë me sipërfaqe gome, dy kosha dhe ndriçim, e hapur për të rinjtë deri në orën 22:00.",
+      "kategoria": "sport",
+      "kostoja": 36000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-kalabria-5",
+      "lagje_id": "kalabria",
+      "titulli": "Shteg dhe parkim për biçikleta në lagjen Kalabria",
+      "pershkrimi": "Shteg i shënuar për biçikleta dhe 20 vende parkimi pranë shkollës dhe tregut të lagjes.",
+      "kategoria": "infrastrukture",
+      "kostoja": 26000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-mati-1",
+      "lagje_id": "mati",
+      "titulli": "Kopsht komunitar në lagjen Mati",
+      "pershkrimi": "Parcelë e rregulluar ku banorët mbjellin perime dhe lule, me çezmë dhe depo për veglat.",
+      "kategoria": "gjelberim",
+      "kostoja": 9500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-mati-2",
+      "lagje_id": "mati",
+      "titulli": "Klasë në natyrë për shkollën e lagjes Mati",
+      "pershkrimi": "Hapësirë me ulëse dhe tendë, ku shkolla e lagjes mban mësim dhe aktivitete jashtë klasës.",
+      "kategoria": "arsim",
+      "kostoja": 15500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-mati-3",
+      "lagje_id": "mati",
+      "titulli": "Skenë e hapur për ngjarje në lagjen Mati",
+      "pershkrimi": "Skenë e vogël me ndriçim për koncerte, shfaqje të fëmijëve dhe takime të banorëve.",
+      "kategoria": "kulture",
+      "kostoja": 17000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-mati-4",
+      "lagje_id": "mati",
+      "titulli": "Rregullimi i trotuareve në lagjen Mati",
+      "pershkrimi": "Trotuare të reja dhe të niveluara në rrugët ku ecin më shumë fëmijë dhe të moshuar, me ulje për karroca.",
+      "kategoria": "infrastrukture",
+      "kostoja": 35500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-mati-5",
+      "lagje_id": "mati",
+      "titulli": "Ndriçim LED në rrugicat e lagjes Mati",
+      "pershkrimi": "Ndriçim LED me konsum të ulët në rrugicat pa dritë, që banorët të ndihen të sigurt në mbrëmje.",
+      "kategoria": "siguri",
+      "kostoja": 27500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-prishtina-e-re-1",
+      "lagje_id": "prishtina-e-re",
+      "titulli": "Stola, hije dhe çezmë në parkun e lagjes Prishtina e Re",
+      "pershkrimi": "Stola të rinj, tenda për hije dhe një çezmë me ujë të pijshëm në hapësirën e gjelbër të lagjes.",
+      "kategoria": "gjelberim",
+      "kostoja": 12000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-prishtina-e-re-2",
+      "lagje_id": "prishtina-e-re",
+      "titulli": "Klasë në natyrë për shkollën e lagjes Prishtina e Re",
+      "pershkrimi": "Hapësirë me ulëse dhe tendë, ku shkolla e lagjes mban mësim dhe aktivitete jashtë klasës.",
+      "kategoria": "arsim",
+      "kostoja": 17000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-prishtina-e-re-3",
+      "lagje_id": "prishtina-e-re",
+      "titulli": "Skenë e hapur për ngjarje në lagjen Prishtina e Re",
+      "pershkrimi": "Skenë e vogël me ndriçim për koncerte, shfaqje të fëmijëve dhe takime të banorëve.",
+      "kategoria": "kulture",
+      "kostoja": 15500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-prishtina-e-re-4",
+      "lagje_id": "prishtina-e-re",
+      "titulli": "Bibliotekë e vogël e lagjes Prishtina e Re",
+      "pershkrimi": "Raft librash i mbuluar dhe kënd leximi, ku banorët i huazojnë dhe i dhurojnë librat.",
+      "kategoria": "kulture",
+      "kostoja": 9500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-prishtina-e-re-5",
+      "lagje_id": "prishtina-e-re",
+      "titulli": "Vendkalime të sigurta te shkolla në lagjen Prishtina e Re",
+      "pershkrimi": "Vendkalime të ngritura, tabela dhe shirita që ngadalësojnë veturat pranë shkollës së lagjes.",
+      "kategoria": "siguri",
+      "kostoja": 11000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-sofalia-1",
+      "lagje_id": "sofalia",
+      "titulli": "Kopsht komunitar në lagjen Sofalia",
+      "pershkrimi": "Parcelë e rregulluar ku banorët mbjellin perime dhe lule, me çezmë dhe depo për veglat.",
+      "kategoria": "gjelberim",
+      "kostoja": 15000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-sofalia-2",
+      "lagje_id": "sofalia",
+      "titulli": "Mbjellja e 100 pemëve në lagjen Sofalia",
+      "pershkrimi": "Pemë me hije përgjatë rrugëve kryesore, me ujitje të siguruar për dy vitet e para.",
+      "kategoria": "gjelberim",
+      "kostoja": 8500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-sofalia-3",
+      "lagje_id": "sofalia",
+      "titulli": "Rregullimi i trotuareve në lagjen Sofalia",
+      "pershkrimi": "Trotuare të reja dhe të niveluara në rrugët ku ecin më shumë fëmijë dhe të moshuar, me ulje për karroca.",
+      "kategoria": "infrastrukture",
+      "kostoja": 33500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-sofalia-4",
+      "lagje_id": "sofalia",
+      "titulli": "Ndriçim LED në rrugicat e lagjes Sofalia",
+      "pershkrimi": "Ndriçim LED me konsum të ulët në rrugicat pa dritë, që banorët të ndihen të sigurt në mbrëmje.",
+      "kategoria": "siguri",
+      "kostoja": 12000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-sofalia-5",
+      "lagje_id": "sofalia",
+      "titulli": "Kënd lojërash për fëmijë në lagjen Sofalia",
+      "pershkrimi": "Lodra të sigurta me sipërfaqe të butë për fëmijët 3 deri 12 vjeç, pranë shkollës ose çerdhes.",
+      "kategoria": "arsim",
+      "kostoja": 29500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-veternik-1",
+      "lagje_id": "veternik",
+      "titulli": "Fitnes në natyrë në lagjen Veternik",
+      "pershkrimi": "Pajisje për ushtrime në natyrë për të rinj dhe të moshuar, me tabela që tregojnë si përdoren.",
+      "kategoria": "sport",
+      "kostoja": 15000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-veternik-2",
+      "lagje_id": "veternik",
+      "titulli": "Bibliotekë e vogël e lagjes Veternik",
+      "pershkrimi": "Raft librash i mbuluar dhe kënd leximi, ku banorët i huazojnë dhe i dhurojnë librat.",
+      "kategoria": "kulture",
+      "kostoja": 10500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-veternik-3",
+      "lagje_id": "veternik",
+      "titulli": "Stola, hije dhe çezmë në parkun e lagjes Veternik",
+      "pershkrimi": "Stola të rinj, tenda për hije dhe një çezmë me ujë të pijshëm në hapësirën e gjelbër të lagjes.",
+      "kategoria": "gjelberim",
+      "kostoja": 22500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-veternik-4",
+      "lagje_id": "veternik",
+      "titulli": "Rampa dhe qasje për të gjithë në lagjen Veternik",
+      "pershkrimi": "Rampa te hyrjet e ndërtesave publike dhe te vendkalimet, që lagjja të jetë e qasshme edhe për personat me aftësi të kufizuara.",
+      "kategoria": "infrastrukture",
+      "kostoja": 11000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-veternik-5",
+      "lagje_id": "veternik",
+      "titulli": "Klasë në natyrë për shkollën e lagjes Veternik",
+      "pershkrimi": "Hapësirë me ulëse dhe tendë, ku shkolla e lagjes mban mësim dhe aktivitete jashtë klasës.",
+      "kategoria": "arsim",
+      "kostoja": 12000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-hajvalia-1",
+      "lagje_id": "hajvalia",
+      "titulli": "Kopsht komunitar në lagjen Hajvalia",
+      "pershkrimi": "Parcelë e rregulluar ku banorët mbjellin perime dhe lule, me çezmë dhe depo për veglat.",
+      "kategoria": "gjelberim",
+      "kostoja": 12000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-hajvalia-2",
+      "lagje_id": "hajvalia",
+      "titulli": "Fushë e vogël basketbolli në lagjen Hajvalia",
+      "pershkrimi": "Fushë me sipërfaqe gome, dy kosha dhe ndriçim, e hapur për të rinjtë deri në orën 22:00.",
+      "kategoria": "sport",
+      "kostoja": 31500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-hajvalia-3",
+      "lagje_id": "hajvalia",
+      "titulli": "Bibliotekë e vogël e lagjes Hajvalia",
+      "pershkrimi": "Raft librash i mbuluar dhe kënd leximi, ku banorët i huazojnë dhe i dhurojnë librat.",
+      "kategoria": "kulture",
+      "kostoja": 8000,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-hajvalia-4",
+      "lagje_id": "hajvalia",
+      "titulli": "Mbjellja e 100 pemëve në lagjen Hajvalia",
+      "pershkrimi": "Pemë me hije përgjatë rrugëve kryesore, me ujitje të siguruar për dy vitet e para.",
+      "kategoria": "gjelberim",
+      "kostoja": 6500,
+      "statusi": "i_pranuar"
+    },
+    {
+      "id": "pro-hajvalia-5",
+      "lagje_id": "hajvalia",
+      "titulli": "Shteg dhe parkim për biçikleta në lagjen Hajvalia",
+      "pershkrimi": "Shteg i shënuar për biçikleta dhe 20 vende parkimi pranë shkollës dhe tregut të lagjes.",
+      "kategoria": "infrastrukture",
+      "kostoja": 24000,
+      "statusi": "i_pranuar"
+    }
+  ]
+}
