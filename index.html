@@ -54,6 +54,41 @@
       </div>
     </section>
 
+    <section class="seksion komuna-sot" aria-labelledby="sot">
+      <div class="kontejner">
+        <div class="seksion__koka">
+          <h2 id="sot">Komuna sot</h2>
+          <p>Të dhëna live nga tri modulet. Ndryshojnë vetë kur dikush rezervon, kur zyrtari thërret numrin ose kur dikush voton.</p>
+        </div>
+        <div class="treguesit">
+          <a class="treguesi treguesi--lidhje" href="radha.html">
+            <span class="treguesi__vlera" id="ballina-numri" aria-live="polite">—</span>
+            <span class="treguesi__emri" id="ballina-sporteli">Numri në sportel</span>
+          </a>
+          <a class="treguesi treguesi--lidhje" href="termini.html">
+            <span class="treguesi__vlera" id="ballina-pritje">—</span>
+            <span class="treguesi__emri">Qytetarë në pritje tani</span>
+          </a>
+          <a class="treguesi treguesi--lidhje" href="lenda.html">
+            <span class="treguesi__vlera" id="ballina-lendet">—</span>
+            <span class="treguesi__emri">Lëndë në trajtim</span>
+          </a>
+          <a class="treguesi treguesi--lidhje" href="rezultatet.html">
+            <span class="treguesi__vlera" id="ballina-votuesit">—</span>
+            <span class="treguesi__emri">Qytetarë kanë votuar për lagjen</span>
+          </a>
+        </div>
+
+        <section id="ballina-njoftimet" class="karta njoftimet-e-mia" aria-labelledby="njoftimet-titulli" hidden>
+          <div class="njoftimet-e-mia__koka">
+            <h3 id="njoftimet-titulli">Njoftimet e mia</h3>
+            <button type="button" id="ballina-lexuar" class="butoni butoni--teksti butoni--vogel">Shëno si të lexuara</button>
+          </div>
+          <ul id="ballina-lista-njoftimeve" class="lista-njoftimeve"></ul>
+        </section>
+      </div>
+    </section>
+
     <section class="seksion" aria-labelledby="pse">
       <div class="kontejner">
         <div class="seksion__koka">
@@ -269,9 +304,15 @@
     </div>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.7.1.min.js"><\/script>');</script>
+  <!-- 1. Provo ta ngarkosh nga CDN -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <!-- 2. Nëse dështoi, ngarko kopjen lokale -->
+  <script>window.jQuery || document.write('<script src="js/jquery-4.0.0.min.js"><\/script>');</script>
   <script src="js/storage.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/termini.js"></script>
+  <script src="js/lenda.js"></script>
+  <script src="js/algoritmet.js"></script>
+  <script src="js/ballina.js"></script>
 </body>
 </html>
