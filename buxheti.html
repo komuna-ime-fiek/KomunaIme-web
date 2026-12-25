@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/zeri.css">
 </head>
 <body data-faqja="buxheti">
   <a href="#main" class="skip-link">Kalo te përmbajtja</a>
@@ -82,127 +83,137 @@
         </div>
       </section>
 
-      <section class="seksion" aria-labelledby="sipas-kategorive">
-        <h2 id="sipas-kategorive">Ku shkojnë paratë</h2>
-        <div class="tabela-mbajtesi">
-          <table>
-            <caption>Buxheti sipas kategorive ekonomike</caption>
-            <thead>
-              <tr>
-                <th scope="col">Kategoria</th>
-                <th scope="col" class="numer">Shuma</th>
-                <th scope="col" class="numer">Pjesa</th>
-                <th scope="col"><span class="sr-only">Grafiku</span></th>
-              </tr>
-            </thead>
-            <tbody data-tabela="kategorite">
-              <tr><td colspan="4" class="bosh">Po ngarkohet…</td></tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">Gjithsej</th>
-                <td class="numer" data-totali>—</td>
-                <td></td>
-                <td></td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-      </section>
-
-      <div class="dy-kolona">
-        <section aria-labelledby="burimet">
-          <h2 id="burimet">Nga vijnë paratë</h2>
-          <div class="tabela-mbajtesi">
-          <table>
-            <caption>Burimet e financimit</caption>
-            <thead>
-              <tr>
-                <th scope="col">Burimi</th>
-                <th scope="col" class="numer">Shuma</th>
-                <th scope="col" class="numer">Pjesa</th>
-                <th scope="col"><span class="sr-only">Grafiku</span></th>
-              </tr>
-            </thead>
-            <tbody data-tabela="burimet">
-              <tr><td colspan="4" class="bosh">Po ngarkohet…</td></tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">Gjithsej</th>
-                <td class="numer" data-totali>—</td>
-                <td></td>
-                <td></td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-        </section>
-        <section aria-labelledby="drejtorite">
-          <h2 id="drejtorite">Investimet sipas drejtorive</h2>
-          <div class="tabela-mbajtesi">
-          <table>
-            <caption>Projektet kapitale sipas drejtorive</caption>
-            <thead>
-              <tr>
-                <th scope="col">Drejtoria</th>
-                <th scope="col" class="numer">Shuma</th>
-                <th scope="col" class="numer">Pjesa</th>
-                <th scope="col"><span class="sr-only">Grafiku</span></th>
-              </tr>
-            </thead>
-            <tbody data-tabela="drejtorite">
-              <tr><td colspan="4" class="bosh">Po ngarkohet…</td></tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <th scope="row">Gjithsej</th>
-                <td class="numer" data-totali>—</td>
-                <td></td>
-                <td></td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-        </section>
+      <div class="tabet tabet-buxheti" role="tablist" aria-label="Pamjet e buxhetit">
+        <button type="button" role="tab" id="tab-tabelat" aria-selected="true" aria-controls="paneli-tabelat">Tabelat</button>
+        <button type="button" role="tab" id="tab-sankey" aria-selected="false" aria-controls="paneli-sankey" tabindex="-1">Sankey</button>
+        <button type="button" role="tab" id="tab-treemap" aria-selected="false" aria-controls="paneli-treemap" tabindex="-1">Treemap</button>
+        <button type="button" role="tab" id="tab-kalkulatori" aria-selected="false" aria-controls="paneli-kalkulatori" tabindex="-1">Kalkulatori</button>
       </div>
 
-      <p class="fusha__ndihme">Burimi: <a href="https://prishtina.rks-gov.net/wp-content/uploads/2026/04/1.Raporti-financiar-buxhetor-i-Komunes-se-Prishtines-janar-mars-2026-TM-1-L.pdf" target="_blank" rel="noopener">Raporti financiar buxhetor i Komunës së Prishtinës, janar–mars 2026 (TM1)</a>. Investimet sipas drejtorive janë para bartjes së 5.236.513,02 € për ekzekutimin e vendimeve gjyqësore.</p>
+      <div id="paneli-tabelat" class="paneli-buxhetit" role="tabpanel" aria-labelledby="tab-tabelat">
+        <section aria-labelledby="sipas-kategorive">
+          <h2 id="sipas-kategorive">Ku shkojnë paratë</h2>
+          <div class="tabela-mbajtesi">
+            <table>
+              <caption>Buxheti sipas kategorive ekonomike</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Kategoria</th>
+                  <th scope="col" class="numer">Shuma</th>
+                  <th scope="col" class="numer">Pjesa</th>
+                  <th scope="col"><span class="sr-only">Grafiku</span></th>
+                </tr>
+              </thead>
+              <tbody data-tabela="kategorite">
+                <tr><td colspan="4" class="bosh">Po ngarkohet…</td></tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Gjithsej</th>
+                  <td class="numer" data-totali>—</td>
+                  <td></td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+        <div class="dy-kolona seksion">
+          <section aria-labelledby="burimet">
+            <h2 id="burimet">Nga vijnë paratë</h2>
+            <div class="tabela-mbajtesi">
+            <table>
+              <caption>Burimet e financimit</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Burimi</th>
+                  <th scope="col" class="numer">Shuma</th>
+                  <th scope="col" class="numer">Pjesa</th>
+                  <th scope="col"><span class="sr-only">Grafiku</span></th>
+                </tr>
+              </thead>
+              <tbody data-tabela="burimet">
+                <tr><td colspan="4" class="bosh">Po ngarkohet…</td></tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Gjithsej</th>
+                  <td class="numer" data-totali>—</td>
+                  <td></td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          </section>
+          <section aria-labelledby="drejtorite">
+            <h2 id="drejtorite">Investimet sipas drejtorive</h2>
+            <div class="tabela-mbajtesi">
+            <table>
+              <caption>Projektet kapitale sipas drejtorive</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Drejtoria</th>
+                  <th scope="col" class="numer">Shuma</th>
+                  <th scope="col" class="numer">Pjesa</th>
+                  <th scope="col"><span class="sr-only">Grafiku</span></th>
+                </tr>
+              </thead>
+              <tbody data-tabela="drejtorite">
+                <tr><td colspan="4" class="bosh">Po ngarkohet…</td></tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Gjithsej</th>
+                  <td class="numer" data-totali>—</td>
+                  <td></td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          </section>
+        </div>
+      </div>
 
-      <section class="seksion" aria-labelledby="vizualizimet">
-        <h2 id="vizualizimet">Vizualizimet</h2>
-        <div class="grid-kartash">
-          <div class="ne-ndertim">
-          <span class="ne-ndertim__faza">Faza 2</span>
-          <h3>Sankey</h3>
-          <p>Rrjedha nga burimet e financimit te kategoritë dhe drejtoritë, me SVG.</p>
+      <div id="paneli-sankey" class="paneli-buxhetit" role="tabpanel" aria-labelledby="tab-sankey" hidden>
+        <h2>Nga vijnë paratë dhe ku shkojnë</h2>
+        <p>Majtas janë shtatë burimet e financimit, në mes buxheti i vitit, djathtas shtatë kategoritë ekonomike. Gjerësia e çdo rrjedhe është sa shuma e saj.</p>
+        <div class="grafiku-mbajtesi">
+          <svg id="sankey-svg" class="sankey" role="img" aria-label="Diagrami Sankey: burimet e financimit hyjnë në buxhetin e vitit dhe ndahen në kategoritë ekonomike"></svg>
         </div>
-          <div class="ne-ndertim">
-          <span class="ne-ndertim__faza">Faza 2</span>
-          <h3>Treemap</h3>
-          <p>Drejtoritë si drejtkëndësha me sipërfaqe sa pjesa e tyre në buxhet.</p>
-        </div>
-        </div>
-      </section>
+        <p class="fusha__ndihme">Kalo me mi mbi një rrjedhë për shumën e saktë.</p>
+      </div>
 
-      <section aria-labelledby="kalkulatori">
-        <h2 id="kalkulatori">Kalkulatori i tatimit</h2>
+      <div id="paneli-treemap" class="paneli-buxhetit" role="tabpanel" aria-labelledby="tab-treemap" hidden>
+        <h2>Investimet kapitale sipas drejtorive</h2>
+        <p>Sipërfaqja e çdo katrori është sa pjesa e drejtorisë në investime. Kliko një drejtori (ose zgjidhe me Tab dhe Enter) për projektet e saj.</p>
+        <div class="grafiku-mbajtesi">
+          <svg id="treemap-svg" class="treemap" role="group" aria-label="Treemap i investimeve kapitale sipas drejtorive"></svg>
+        </div>
+        <div id="treemap-detajet" class="karta treemap-detajet" aria-live="polite"></div>
+      </div>
+
+      <div id="paneli-kalkulatori" class="paneli-buxhetit" role="tabpanel" aria-labelledby="tab-kalkulatori" hidden>
+        <h2>Kalkulatori i tatimit</h2>
         <form id="forma-kalkulatori" class="forma" action="#" method="get">
           <fieldset>
             <legend>Ku shkojnë paratë e tua?</legend>
             <div class="rreshti-fushash">
               <div class="fusha">
                 <label for="kalkulatori-shuma">Sa tatim në pronë paguan në vit (€)?</label>
-                <input type="number" id="kalkulatori-shuma" name="shuma" min="1" step="1" inputmode="decimal" placeholder="p.sh. 120" required>
+                <input type="number" id="kalkulatori-shuma" name="shuma" min="1" step="any" inputmode="decimal" placeholder="p.sh. 120" required>
               </div>
             </div>
             <div class="veprimet-e-formes">
-              <button type="submit" class="butoni" disabled>Llogarit</button>
-              <span class="fusha__ndihme">Kalkulatori aktivizohet në Fazën 2.</span>
+              <button type="submit" class="butoni">Llogarit</button>
             </div>
           </fieldset>
         </form>
-      </section>
+        <div id="kalkulatori-rezultati" class="kalkulatori-rezultati" aria-live="polite" hidden></div>
+      </div>
+
+      <p class="fusha__ndihme">Burimi: <a href="https://prishtina.rks-gov.net/wp-content/uploads/2026/04/1.Raporti-financiar-buxhetor-i-Komunes-se-Prishtines-janar-mars-2026-TM-1-L.pdf" target="_blank" rel="noopener">Raporti financiar buxhetor i Komunës së Prishtinës, janar–mars 2026 (TM1)</a>. Investimet sipas drejtorive janë para bartjes së 5.236.513,02 € për ekzekutimin e vendimeve gjyqësore.</p>
     </div>
   </main>
 
@@ -234,8 +245,10 @@
     </div>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.7.1.min.js"><\/script>');</script>
+  <!-- 1. Provo ta ngarkosh nga CDN -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <!-- 2. Nëse dështoi, ngarko kopjen lokale -->
+  <script>window.jQuery || document.write('<script src="js/jquery-4.0.0.min.js"><\/script>');</script>
   <script src="js/storage.js"></script>
   <script src="js/forma.js"></script>
   <script src="js/ui.js"></script>

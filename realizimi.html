@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/zeri.css">
 </head>
 <body data-faqja="realizimi">
   <a href="#main" class="skip-link">Kalo te përmbajtja</a>
@@ -87,11 +88,26 @@
 
       <section class="seksion" aria-labelledby="fituesit-realizimi">
         <h2 id="fituesit-realizimi">Projektet e votuara nga qytetarët</h2>
-        <div class="ne-ndertim">
-          <span class="ne-ndertim__faza">Faza 2</span>
-          <h3>Para dhe pas</h3>
-          <p>Projektet fituese të votimit me statusin (në realizim, përfunduar) dhe foto para dhe pas punimeve.</p>
+        <p>Projektet që fituan në votim, me hapat e realizimit dhe foton që e dërgoi qytetari. Zyrtari e kalon çdo projekt nga "Fitues" te "Në realizim" dhe "Përfunduar".</p>
+        <div class="treguesit">
+          <div class="treguesi">
+            <span class="treguesi__vlera" id="realizimi-fitues">—</span>
+            <span class="treguesi__emri">Projekte fituese</span>
+          </div>
+          <div class="treguesi">
+            <span class="treguesi__vlera" id="realizimi-ne-realizim">—</span>
+            <span class="treguesi__emri">Në realizim</span>
+          </div>
+          <div class="treguesi">
+            <span class="treguesi__vlera" id="realizimi-perfunduar">—</span>
+            <span class="treguesi__emri">Të përfunduara</span>
+          </div>
+          <div class="treguesi">
+            <span class="treguesi__vlera" id="realizimi-shuma">—</span>
+            <span class="treguesi__emri">Vlera e projekteve</span>
+          </div>
         </div>
+        <div id="realizimi-votuara" class="grid-kartash" aria-live="polite"></div>
       </section>
     </div>
   </main>
@@ -124,8 +140,10 @@
     </div>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.7.1.min.js"><\/script>');</script>
+  <!-- 1. Provo ta ngarkosh nga CDN -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <!-- 2. Nëse dështoi, ngarko kopjen lokale -->
+  <script>window.jQuery || document.write('<script src="js/jquery-4.0.0.min.js"><\/script>');</script>
   <script src="js/storage.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/zeri.js"></script>
