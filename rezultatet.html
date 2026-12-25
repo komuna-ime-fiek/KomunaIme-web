@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/voto.css">
 </head>
 <body data-faqja="rezultatet">
   <a href="#main" class="skip-link">Kalo te përmbajtja</a>
@@ -59,62 +60,136 @@
       <div class="kontejner">
         <span class="mbikalimi">Zëri i Lagjes</span>
         <h1 id="titulli-faqes">Rezultatet e votimit</h1>
-        <p>Projektet fituese sipas dy metodave të numërimit, dhe verifikimi që vota jote është numëruar.</p>
+        <p>Projektet fituese sipas dy metodave të numërimit, lista publike e votave dhe verifikimi i dëftesës.</p>
       </div>
     </div>
 
     <div class="kontejner seksion">
-      <section aria-labelledby="fituesit">
-        <h2 id="fituesit">Projektet fituese</h2>
+      <div class="panel-veglat">
+        <div class="fusha fusha--e-ngushte">
+          <label for="rez-lagja">Lagja</label>
+          <select id="rez-lagja"></select>
+        </div>
+      </div>
+      <div class="treguesit">
+        <div class="treguesi">
+          <span class="treguesi__vlera" id="rez-votuesit">—</span>
+          <span class="treguesi__emri">Votues në <span data-emri-lagjes>lagje</span></span>
+        </div>
+        <div class="treguesi">
+            <span class="treguesi__vlera" id="rez-buxheti">—</span>
+            <span class="treguesi__emri">Buxheti i votimit</span>
+          </div>
+        <div class="treguesi">
+            <span class="treguesi__vlera" id="rez-ndryshimet">—</span>
+            <span class="treguesi__emri">Projekte ku metodat ndryshojnë</span>
+          </div>
+      </div>
+
+      <section class="seksion" aria-labelledby="fituesit">
+        <h2 id="fituesit">Projektet dhe fituesit</h2>
         <div class="tabela-mbajtesi">
-          <table>
-            <caption>Fituesit sipas metodës greedy</caption>
+          <table class="tabela-fituesve">
+            <caption>Votat dhe fituesit sipas metodës</caption>
             <thead>
               <tr>
                 <th scope="col">Projekti</th>
-                <th scope="col">Lagja</th>
                 <th scope="col" class="numer">Votat</th>
                 <th scope="col" class="numer">Kostoja</th>
+                <th scope="col" class="qendror">Greedy</th>
+                <th scope="col" class="qendror">Equal Shares</th>
                 <th scope="col">Statusi</th>
               </tr>
             </thead>
             <tbody id="rezultatet-tabela">
-              <tr><td colspan="5" class="bosh">Rezultatet llogariten pasi të ketë vota (Faza 2).</td></tr>
+              <tr><td colspan="6" class="bosh">Po ngarkohet…</td></tr>
             </tbody>
           </table>
         </div>
-      </section>
+        <p class="fusha__ndihme">✓ fiton · ✓* fiton me paratë që mbetën pas Equal Shares (plotësimi me greedy) · rreshtat me ngjyrë janë ku metodat ndryshojnë.</p>
 
-      <section class="seksion" aria-labelledby="metodat">
-        <h2 id="metodat">Dy mënyra për të numëruar</h2>
-        <div class="dy-kolona">
+        <div class="dy-kolona krahasimi">
           <div class="karta">
             <h3>Greedy</h3>
-            <p>Projektet renditen sipas votave dhe financohen me radhë, derisa të mbarojë buxheti i lagjes.</p>
+            <p>Projektet renditen sipas votave dhe financohen me radhë. Kur një projekt nuk nxë në buxhetin që ka mbetur, kalohet te i radhës.</p>
+            <dl class="te-dhenat">
+              <dt>Shpenzuar</dt>
+              <dd id="rez-greedy-shpenzuar">—</dd>
+              <dt>Votues me së paku një fitues</dt>
+              <dd id="rez-greedy-kenaqur">—</dd>
+            </dl>
           </div>
-          <div class="ne-ndertim">
-          <span class="ne-ndertim__faza">Faza 3</span>
-          <h3>Method of Equal Shares</h3>
-          <p>Buxheti ndahet në mënyrë të barabartë mes votuesve, dhe çdo projekt paguhet nga ata që e votuan. Krahasohet me greedy.</p>
+          <div class="karta">
+            <h3>Method of Equal Shares</h3>
+            <p>Buxheti ndahet barabar mes votuesve. Një projekt fiton kur ata që e votuan mund ta paguajnë bashkë me pjesët e tyre, dhe fiton i pari projekti ku secili paguan më pak. Kështu edhe pakica merr diçka.</p>
+            <dl class="te-dhenat">
+              <dt>Shpenzuar</dt>
+              <dd id="rez-mes-shpenzuar">—</dd>
+              <dt>Votues me së paku një fitues</dt>
+              <dd id="rez-mes-kenaqur">—</dd>
+            </dl>
+          </div>
         </div>
+
+        <div class="simulimi">
+          <button type="button" id="rez-simulo" class="butoni butoni--dyte">Simulo shumicë dhe pakicë</button>
+          <button type="button" id="rez-fshi-simulimet" class="butoni butoni--teksti">Fshi votat e simuluara</button>
+          <p class="fusha__ndihme">Simulimi shton votues: 70% votojnë vetëm projektet e mëdha, 30% vetëm të voglat. Greedy zakonisht ia jep gjithë buxhetin shumicës; Equal Shares i jep edhe pakicës pjesën e saj.</p>
         </div>
       </section>
 
-      <section aria-labelledby="verifiko">
+      <section id="rez-shpallja" class="karta shpallja" aria-labelledby="shpallja-titulli" hidden>
+        <h2 id="shpallja-titulli">Shpallja e fituesve</h2>
+        <p id="rez-shpallja-gjendja"></p>
+        <div class="panel-veglat">
+          <div class="fusha fusha--e-ngushte">
+            <label for="rez-metoda">Metoda</label>
+            <select id="rez-metoda">
+              <option value="equalShares">Equal Shares</option>
+              <option value="greedy">Greedy</option>
+            </select>
+          </div>
+          <button type="button" id="rez-shpall" class="butoni">Shpall fituesit</button>
+        </div>
+        <p class="fusha__ndihme">Rezultati është këshillues; vendimin final për buxhetin e merr Kuvendi Komunal.</p>
+      </section>
+
+      <section class="seksion" aria-labelledby="verifiko">
         <h2 id="verifiko">Verifiko dëftesën</h2>
         <form id="forma-defteza" class="forma" action="#" method="get" role="search" aria-label="Verifiko dëftesën e votës">
           <fieldset>
             <legend>Kodi i dëftesës</legend>
             <div class="fusha">
-              <label for="defteza-kodi">Kodi që more pas votimit</label>
-              <input type="text" id="defteza-kodi" name="kodi" autocomplete="off" spellcheck="false" required>
+              <label for="defteza-kodi-input">Kodi që more pas votimit</label>
+              <input type="text" id="defteza-kodi-input" name="kodi" placeholder="K7PM-3XQ9" autocomplete="off" spellcheck="false" required>
             </div>
             <div class="veprimet-e-formes">
-              <button type="submit" class="butoni" disabled>Verifiko</button>
-              <span class="fusha__ndihme">Verifikimi aktivizohet në Fazën 2.</span>
+              <button type="submit" class="butoni">Verifiko</button>
             </div>
           </fieldset>
         </form>
+        <div id="defteza-rezultati" class="kutia-info defteza-rezultati" role="status" hidden></div>
+      </section>
+
+      <section aria-labelledby="lista-publike">
+        <h2 id="lista-publike">Lista publike e votave (<span id="rez-numri-votave">0</span>)</h2>
+        <p>Çdo votë shfaqet me gjurmën e dëftesës, pa emër dhe pa orë. Votuesi e gjen të vetën me kodin e dëftesës.</p>
+        <div class="tabela-mbajtesi">
+          <table>
+            <caption>25 votat më të fundit të lagjes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Gjurma</th>
+                <th scope="col">Projektet</th>
+                <th scope="col" class="numer">Totali</th>
+                <th scope="col">Data</th>
+              </tr>
+            </thead>
+            <tbody id="rez-lista-votave">
+              <tr><td colspan="4" class="bosh">Po ngarkohet…</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
     </div>
   </main>
@@ -147,11 +222,14 @@
     </div>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.7.1.min.js"><\/script>');</script>
+  <!-- 1. Provo ta ngarkosh nga CDN -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <!-- 2. Nëse dështoi, ngarko kopjen lokale -->
+  <script>window.jQuery || document.write('<script src="js/jquery-4.0.0.min.js"><\/script>');</script>
   <script src="js/storage.js"></script>
   <script src="js/forma.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/algoritmet.js"></script>
+  <script src="js/rezultatet.js"></script>
 </body>
 </html>
