@@ -1,0 +1,147 @@
+/* ==========================================================================
+   propozimet.css — Zëri i Lagjes: propozimet (Anëtari 5) · Fazat 2 dhe 3
+   Pikat e propozimeve në hartë, forma Propozo, paralajmërimi për propozime
+   të ngjashme dhe veprimet në panelin e zyrtarit.
+   Përdoret te propozo.html, harta.html dhe paneli-zyrtarit.html.
+   ========================================================================== */
+
+/* --- Pikat në hartë --- */
+
+.harta__pika {
+  fill: var(--kryesore);
+  stroke: var(--bardhe);
+  stroke-width: 2;
+}
+
+.harta__pika--gjelberim {
+  fill: var(--sukses);
+}
+
+.harta__pika--sport {
+  fill: var(--paralajmerim);
+}
+
+.harta__pika--kulture {
+  fill: #7d4e9c;
+}
+
+.harta__pika--arsim {
+  fill: #2a8a9c;
+}
+
+.harta__pika--siguri {
+  fill: var(--gabim);
+}
+
+.harta__pika--e-re {
+  fill: var(--gabim);
+  stroke-width: 3;
+  pointer-events: none;
+  animation: shfaqje 0.3s ease;
+}
+
+/* --- Forma Propozo --- */
+
+.propozo-kryesore {
+  display: grid;
+  gap: var(--h-4);
+  align-content: start;
+}
+
+.foto-parapamja img {
+  display: block;
+  max-height: 180px;
+  border: 1px solid var(--kufiri);
+  border-radius: var(--rrumbullakimi);
+}
+
+.dublikatat ul {
+  list-style: none;
+  padding: 0;
+}
+
+.dublikatat li {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: var(--h-2) 0;
+  border-top: 1px solid #f3d3a6;
+}
+
+.dublikatat li span {
+  font-size: 0.875rem;
+  color: var(--teksti-dyte);
+}
+
+.dublikatat .ngjashmeria {
+  font-weight: 600;
+  color: var(--paralajmerim-erret);
+}
+
+.propozo-sukses {
+  border-left: 4px solid var(--sukses);
+  background: var(--sukses-lehte);
+  animation: shfaqje 0.35s ease both;
+}
+
+/* --- Paneli: vlerësimi i propozimeve --- */
+
+.veprimet-rreshti {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--h-2);
+}
+
+/* --- Harta: ngjyrosja sipas modulit (Faza 4) --- */
+
+.ngjyrosja {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--h-2);
+  margin: 0 0 var(--h-3);
+  padding: 0;
+  border: 0;
+}
+
+.ngjyrosja legend {
+  width: 100%;
+  margin-bottom: var(--h-1);
+  padding: 0;
+  font-weight: 600;
+}
+
+.ngjyrosja label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--kufiri);
+  border-radius: 999px;
+  background: var(--bardhe);
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: border-color var(--kalimi), background var(--kalimi);
+}
+
+.ngjyrosja label:hover {
+  border-color: var(--kryesore);
+}
+
+.ngjyrosja input {
+  margin: 0;
+  accent-color: var(--kryesore);
+}
+
+.ngjyrosja label:has(input:checked) {
+  border-color: var(--kryesore);
+  background: var(--kryesore-lehte);
+  font-weight: 600;
+}
+
+.ngjyrosja label:has(input:focus-visible) {
+  outline: 3px solid var(--paralajmerim);
+  outline-offset: 2px;
+}
