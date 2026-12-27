@@ -11,17 +11,21 @@ Platformë 3-në-1 për marrëdhënien e qytetarit me komunën, e ndërtuar vet�
 Projekt grupor për lëndën **Programimi në Ueb nga ana e Klientit**, FIEK, Universiteti i Prishtinës (2026/27).
 Mësimdhënëse: Prof. Ass. Dr. Dhuratë Hyseni dhe Ass. MSc. Ariana Kadriu.
 
+- **Faqja live:** https://komuna-ime-fiek.github.io/KomunaIme-web/
+- **Versioni React i votimit:** https://komuna-ime-fiek.github.io/KomunaIme-web/react-voto/build/index.html
+- **Kodi:** https://github.com/komuna-ime-fiek/KomunaIme-web
+
 ## Ekipi
 
 | Anëtari | Emri | GitHub | Përgjegjësia | Faqet dhe skedarët |
 | --- | --- | --- | --- | --- |
-| 1 | Yll Jakupi | [@ylljakup1](https://github.com/ylljakup1) | Termini dhe dizajni | `index`, `termini`, `radha`, `css/style.css`, `img/`, `js/ui.js`, `js/termini.js`, `data/sherbimet.json` |
-| 2 (Lead) | Rines Kastrati | [@rineskastrati-bot](https://github.com/rineskastrati-bot) | Lënda, bërthama dhe organizimi i GitHub-it | `lenda`, `hyrja`, `paneli-zyrtarit`, `paneli-drejtuesve`, `js/storage.js`, `js/forma.js`, `js/llogaria.js`, `js/lenda.js`, `data/perdoruesit.json` |
-| 3 | Era Aliu | [@eraaliu-3](https://github.com/eraaliu-3) | Zëri i Lagjes: buxheti dhe realizimi | `buxheti`, `realizimi`, `js/zeri.js`, `css/zeri.css`, `data/buxheti.json` |
-| 4 | Erblina Krasniqi | [@ERBLINA3](https://github.com/ERBLINA3) | Zëri i Lagjes: votimi dhe algoritmet | `voto`, `rezultatet`, `js/voto.js`, `js/rezultatet.js`, `js/algoritmet.js`, `data/propozimet.json` |
-| 5 | Gjelbrim Morina | (së shpejti) | Zëri i Lagjes: propozimet dhe harta (nga Faza 2) | `propozo`, `harta`, `js/propozimet.js`, `js/ngjashmeria.js`, `js/harta.js`, `css/propozimet.css`, `data/lagjet.json` |
+| 1 | Yll Jakupi | [@ylljakup1](https://github.com/ylljakup1) | Termini, ballina dhe dizajni | `index`, `termini`, `radha`, `css/style.css`, `css/termini.css`, `img/`, `js/ui.js`, `js/termini.js`, `js/ballina.js`, `js/jquery-4.0.0.min.js`, `data/sherbimet.json`; React: `main.jsx`, `theme.js`, `Layout.jsx` |
+| 2 (Lead) | Rines Kastrati | [@rineskastrati-bot](https://github.com/rineskastrati-bot) | Lënda, panelet, bërthama, React dhe organizimi i GitHub-it | `lenda`, `hyrja`, `paneli-zyrtarit`, `paneli-drejtuesve`, `css/lenda.css`, `js/storage.js`, `js/forma.js`, `js/llogaria.js`, `js/lenda.js`, `js/indeksi.js`, `data/perdoruesit.json`, `docs/`; React: projekti Vite, `ki.js` dhe `build/` |
+| 3 | Era Aliu | [@eraaliu-3](https://github.com/eraaliu-3) | Zëri i Lagjes: buxheti dhe realizimi | `buxheti`, `realizimi`, `js/zeri.js`, `css/zeri.css`, `data/buxheti.json`; React: `ProjectList.jsx`, `ProjectCard.jsx` |
+| 4 | Erblina Krasniqi | [@ERBLINA3](https://github.com/ERBLINA3) | Zëri i Lagjes: votimi dhe algoritmet | `voto`, `rezultatet`, `css/voto.css`, `js/voto.js`, `js/rezultatet.js`, `js/algoritmet.js`, `data/propozimet.json`; React: `App.jsx`, `BudgetBar.jsx`, `Cart.jsx` |
+| 5 | Gjelbrim Morina | [@gjelbrimmorina1-sketch](https://github.com/gjelbrimmorina1-sketch) | Zëri i Lagjes: propozimet dhe harta (nga Faza 2) | `propozo`, `harta`, `js/propozimet.js`, `js/ngjashmeria.js`, `js/harta.js`, `css/propozimet.css`, `data/lagjet.json`; React: `siguria.js`, `Verification.jsx`, `ReceiptDialog.jsx` |
 
-Në `css/style.css` secili ka seksionin e vet: 1–8 dhe 12 Ylli, 9 Rinesi, 10 Era, 11 Erblina. Nga Faza 2 stilet e reja shkojnë në skedarin CSS të modulit (`css/termini.css`, `lenda.css`, `zeri.css`, `voto.css`, `propozimet.css`). Harta dhe propozimet i bëri Era në Fazën 1; nga Faza 2 i ka Gjelbrimi.
+Në `css/style.css` secili ka seksionin e vet: 1–8, 12 dhe 13 Ylli, 9 Rinesi, 10 Era, 11 Erblina. Nga Faza 2 stilet e reja shkojnë në skedarin CSS të modulit (`css/termini.css`, `lenda.css`, `zeri.css`, `voto.css`, `propozimet.css`). Harta dhe propozimet i bëri Era në Fazën 1; nga Faza 2 i ka Gjelbrimi.
 
 ## Si hapet projekti
 
@@ -29,7 +33,7 @@ Skedarët JSON lexohen me `fetch`, prandaj projekti **nuk** hapet me dy klikime 
 
 1. **VS Code + Live Server:** instalo shtesën *Live Server*, kliko me të djathtën mbi `index.html` → *Open with Live Server*.
 2. **Pa VS Code:** në dosjen e projektit ekzekuto `python -m http.server 5500` dhe hap `http://localhost:5500`.
-3. **Në telefon:** përdor GitHub Pages (shih `docs/faza-1.md`). Faqja hapet me `https://`, prandaj punon gjithçka.
+3. **Online dhe në telefon:** https://komuna-ime-fiek.github.io/KomunaIme-web/ (GitHub Pages nga dega `main`). Faqja hapet me `https://`, prandaj punon gjithçka.
 
 ### Llogaritë demo
 
