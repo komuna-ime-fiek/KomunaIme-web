@@ -1,0 +1,257 @@
+/* ==========================================================================
+   voto.css — Votimi dhe rezultatet (Anëtari 4) · Fazat 2 dhe 3
+   Verifikimi me SMS, dëftesa në dritare modale, modaliteti kiosk,
+   tabela e rezultateve dhe krahasimi i metodave.
+   ========================================================================== */
+
+/* --- Verifikimi --- */
+
+.verifikimi {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 var(--h-3);
+  padding: var(--h-3);
+  animation: shfaqje 0.3s ease both;
+}
+
+.verifikimi legend {
+  font-size: 1rem;
+}
+
+.sms {
+  padding: 10px 14px;
+  border: 1px solid #bfe3cd;
+  border-radius: 14px 14px 14px 4px;
+  background: #e9f7ef;
+  animation: shfaqje 0.3s ease both;
+}
+
+.sms__nga {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sukses-erret);
+}
+
+.sms p {
+  margin: 4px 0 0;
+}
+
+.sms strong {
+  font-size: 1.25rem;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Dëftesa --- */
+
+.defteza {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: var(--h-5);
+  border: 0;
+  border-radius: 14px;
+  color: var(--teksti);
+  box-shadow: var(--hije-larte);
+}
+
+.defteza[open] {
+  animation: shfaqje 0.3s ease both;
+}
+
+.defteza::backdrop {
+  background: rgba(20, 38, 63, 0.55);
+}
+
+.defteza__kodi {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--h-3);
+  border-radius: var(--rrumbullakimi);
+  background: var(--kryesore-lehte);
+  color: var(--teksti-dyte);
+}
+
+.defteza__kodi strong {
+  font-family: var(--font-kodi);
+  font-size: 2rem;
+  letter-spacing: 0.12em;
+  color: var(--kryesore);
+}
+
+.defteza__projektet {
+  list-style: none;
+  padding: 0;
+}
+
+.defteza__projektet li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--h-3);
+  margin: 0;
+  padding: 6px 0;
+  border-top: 1px solid var(--kufiri);
+  font-size: 0.9375rem;
+}
+
+/* Tabela me 6 kolona: në telefon dhe tablet nuk shtrydhet, por rrëshqitet anash
+   brenda .tabela-mbajtesi (overflow-x: auto) */
+.tabela-fituesve {
+  min-width: 40rem;
+}
+
+.tabela-fituesve tr > :first-child {
+  min-width: 12rem;
+}
+
+/* Kur dëftesa është e hapur, printohet vetëm ajo (te faqet e tjera vlen printimi i style.css) */
+@media print {
+  body:has(.defteza[open]) * {
+    visibility: hidden;
+  }
+
+  body:has(.defteza[open]) .defteza,
+  body:has(.defteza[open]) .defteza * {
+    visibility: visible;
+  }
+
+  .defteza {
+    position: absolute;
+    inset: 0;
+    box-shadow: none;
+  }
+
+  .defteza form {
+    display: none;
+  }
+}
+
+/* --- Modaliteti kiosk (?kiosk=1): pa navigim, për votim me radhë në një laptop --- */
+
+body.modaliteti-kiosk .koka,
+body.modaliteti-kiosk .nen-navigimi,
+body.modaliteti-kiosk .kemba,
+body.modaliteti-kiosk .skip-link {
+  display: none;
+}
+
+body.modaliteti-kiosk .faqja-koka {
+  border-top: 6px solid var(--sukses);
+}
+
+/* --- Rezultatet --- */
+
+.fusha--e-ngushte {
+  max-width: 360px;
+}
+
+.panel-veglat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--h-3);
+  margin-bottom: var(--h-3);
+}
+
+.qendror {
+  text-align: center;
+}
+
+.fiton {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--sukses);
+}
+
+.nuk-fiton {
+  color: #9aa4b0;
+}
+
+tbody tr.rreshti-ndryshim,
+tbody tr.rreshti-ndryshim:hover {
+  background: var(--paralajmerim-lehte);
+}
+
+tbody tr.rreshti-aktiv,
+tbody tr.rreshti-aktiv:hover {
+  background: var(--kryesore-lehte);
+  font-weight: 600;
+}
+
+.votat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--h-2);
+  min-width: 110px;
+}
+
+.votat__shtylla {
+  position: relative;
+  display: inline-block;
+  width: 64px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sfondi);
+}
+
+.votat__shtylla::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--pjesa, 0%);
+  border-radius: inherit;
+  background: var(--kryesore);
+  transition: width 0.4s ease;
+}
+
+.krahasimi {
+  margin-top: var(--h-4);
+}
+
+.simulimi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--h-2);
+  margin-top: var(--h-4);
+}
+
+.simulimi p {
+  flex-basis: 100%;
+}
+
+.shpallja {
+  margin: var(--h-4) 0;
+}
+
+.defteza-rezultati {
+  margin-top: var(--h-3);
+}
+
+.defteza-rezultati ul {
+  margin-bottom: 0;
+}
+
+th small {
+  font-weight: 400;
+  color: var(--teksti-dyte);
+}
+
+/* --- Lidhja te versioni React (Faza 5) --- */
+
+.voto-react {
+  margin-top: var(--h-2);
+  font-size: 0.9375rem;
+}
+
+.voto-react a::after {
+  content: " →";
+}
+
+body.modaliteti-kiosk .voto-react {
+  display: none;
+}

@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/voto.css">
 </head>
 <body data-faqja="voto">
   <a href="#main" class="skip-link">Kalo te përmbajtja</a>
@@ -59,7 +60,8 @@
       <div class="kontejner">
         <span class="mbikalimi">Zëri i Lagjes</span>
         <h1 id="titulli-faqes">Voto për lagjen tënde</h1>
-        <p>Ke një buxhet virtual për lagjen <strong data-emri-lagjes>tënde</strong>. Zgjidh projektet që do t'i financoje, pa e tejkaluar buxhetin.</p>
+        <p>Ke një buxhet virtual për lagjen <strong data-emri-lagjes>tënde</strong>. Zgjidh projektet që do t'i financoje, pa e tejkaluar buxhetin, dhe verifiko votën me kod.</p>
+        <p class="voto-react"><a id="voto-react" href="react-voto/build/index.html">Provo të njëjtën faqe të ndërtuar me React</a></p>
       </div>
     </div>
 
@@ -78,7 +80,7 @@
                 <option value="">Të gjitha kategoritë</option>
               </select>
             </div>
-            <p class="voto-filtrat__numri" aria-live="polite"><span id="voto-numri-projekteve">0</span> projekte në votim</p>
+            <p class="voto-filtrat__numri" aria-live="polite"><span id="voto-numri-projekteve">0</span> projekte · kanë votuar <span id="voto-numri-votuesve">0</span> qytetarë</p>
           </div>
 
           <div class="karta buxheti-virtual">
@@ -110,12 +112,57 @@
               <ul id="shporta-lista" class="shporta__lista"></ul>
               <p class="shporta__totali"><span>Totali</span><span id="shporta-totali">0 €</span></p>
               <p id="shporta-mesazhi" class="shporta__mesazhi" aria-live="polite"></p>
+
+              <fieldset id="voto-verifikimi" class="verifikimi" hidden>
+                <legend>Verifikimi</legend>
+                <div class="fusha">
+                  <label for="voto-numri-personal">Numri personal</label>
+                  <input type="text" id="voto-numri-personal" name="numri_personal" inputmode="numeric" maxlength="10" autocomplete="off" aria-describedby="voto-numri-ndihme">
+                  <p id="voto-numri-ndihme" class="fusha__ndihme">10 shifra. Nuk ruhet: ruhet vetëm hash-i i tij, që të mos votohet dy herë.</p>
+                </div>
+                <div class="fusha">
+                  <label for="voto-telefoni">Telefoni</label>
+                  <input type="tel" id="voto-telefoni" name="telefoni" autocomplete="off" placeholder="+383 44 123 456">
+                </div>
+                <button type="button" id="voto-dergo-kodin" class="butoni butoni--dyte butoni--plot">Dërgo kodin me SMS</button>
+                <div id="voto-sms" class="sms" role="status" hidden>
+                  <span class="sms__nga">SMS nga Komuna Ime (simulim)</span>
+                  <p>Kodi yt i verifikimit: <strong id="voto-sms-kodi">—</strong></p>
+                </div>
+                <div class="fusha">
+                  <label for="voto-kodi">Kodi i verifikimit</label>
+                  <input type="text" id="voto-kodi" name="kodi" inputmode="numeric" maxlength="6" autocomplete="one-time-code" disabled>
+                </div>
+              </fieldset>
+
               <button type="submit" id="butoni-voto" class="butoni butoni--plot butoni--madh" disabled>Voto</button>
             </form>
           </div>
         </aside>
       </div>
     </div>
+
+    <dialog id="defteza" class="defteza" aria-labelledby="defteza-titulli">
+      <h2 id="defteza-titulli">Dëftesa e votës</h2>
+      <p>Ruaje kodin. Me të e gjen votën tënde në listën publike te faqja <a href="rezultatet.html">Rezultatet</a>.</p>
+      <p class="defteza__kodi"><span>Kodi i dëftesës</span><strong id="defteza-kodi">—</strong></p>
+      <dl class="te-dhenat">
+        <dt>Lagja</dt>
+        <dd id="defteza-lagja">—</dd>
+        <dt>Data</dt>
+        <dd id="defteza-data">—</dd>
+        <dt>Gjurma publike</dt>
+        <dd><code id="defteza-gjurma">—</code></dd>
+        <dt>Totali</dt>
+        <dd id="defteza-totali">—</dd>
+      </dl>
+      <h3>Projektet që zgjodhe</h3>
+      <ul id="defteza-projektet" class="defteza__projektet"></ul>
+      <form method="dialog" class="veprimet-e-formes">
+        <button type="button" id="defteza-printo" class="butoni butoni--dyte">Printo</button>
+        <button type="submit" class="butoni">Mbyll</button>
+      </form>
+    </dialog>
   </main>
 
   <footer class="kemba">
@@ -146,9 +193,12 @@
     </div>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.7.1.min.js"><\/script>');</script>
+  <!-- 1. Provo ta ngarkosh nga CDN -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <!-- 2. Nëse dështoi, ngarko kopjen lokale -->
+  <script>window.jQuery || document.write('<script src="js/jquery-4.0.0.min.js"><\/script>');</script>
   <script src="js/storage.js"></script>
+  <script src="js/forma.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/algoritmet.js"></script>
   <script src="js/voto.js"></script>
