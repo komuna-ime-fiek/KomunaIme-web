@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/propozimet.css">
 </head>
 <body data-faqja="propozo">
   <a href="#main" class="skip-link">Kalo te përmbajtja</a>
@@ -65,7 +66,11 @@
 
     <div class="kontejner seksion">
       <div class="termini-faqja">
-        <form id="forma-propozo" class="forma" action="#" method="post" enctype="multipart/form-data" aria-describedby="propozo-shenim">
+        <div class="propozo-kryesore">
+        <div id="propozo-hyrja" class="kutia-info kutia-info--paralajmerim" hidden>
+          <p>Për të propozuar duhet të jesh i kyçur. <a href="hyrja.html?kthehu=propozo.html">Hyr ose regjistrohu</a>.</p>
+        </div>
+        <form id="forma-propozo" class="forma" action="#" method="post" enctype="multipart/form-data">
           <fieldset>
             <legend>Propozimi</legend>
             <div class="fusha">
@@ -124,28 +129,48 @@
                   <option value="veternik">Veternik</option>
               </select>
             </div>
-            <div class="ne-ndertim">
-          <span class="ne-ndertim__faza">Faza 2</span>
-          <h3>Pika në hartë</h3>
-          <p>Kliko në hartën e lagjes për të shënuar vendin e saktë të projektit.</p>
-        </div>
+            <div class="fusha">
+              <span class="etiketa-fushes" id="propozo-harta-etiketa">Pika në hartë</span>
+              <div class="harta-mbajtesi">
+                <svg id="propozo-harta" class="harta" role="group" aria-labelledby="propozo-harta-etiketa" aria-describedby="propozo-pika-teksti"></svg>
+              </div>
+              <input type="hidden" id="propozo-pika" name="pika">
+              <p id="propozo-pika-teksti" class="fusha__ndihme">Kliko në hartë për ta vendosur pikën.</p>
+            </div>
             <div class="fusha">
               <label for="propozo-foto">Foto e vendit (opsionale)</label>
               <input type="file" id="propozo-foto" name="foto" accept="image/png, image/jpeg" aria-describedby="propozo-foto-ndihme">
               <p id="propozo-foto-ndihme" class="fusha__ndihme">JPG ose PNG, deri në 2 MB.</p>
+              <div id="propozo-foto-parapamja" class="foto-parapamja" hidden></div>
             </div>
           </fieldset>
 
+          <div id="propozo-dublikatat" class="kutia-info kutia-info--paralajmerim dublikatat" tabindex="-1" hidden>
+            <h3>Ka propozime të ngjashme</h3>
+            <p>Kontrolloji para se ta dërgosh. Ndoshta mund ta mbështetësh njërin prej tyre në votim.</p>
+            <ul></ul>
+            <div class="veprimet-e-formes">
+              <button type="button" id="propozo-ndrysho" class="butoni butoni--dyte">Ndrysho propozimin</button>
+              <button type="button" id="propozo-dergo-gjithsesi" class="butoni">Dërgo gjithsesi</button>
+            </div>
+          </div>
+
           <div class="veprimet-e-formes">
-            <button type="submit" class="butoni butoni--madh" disabled>Dërgo propozimin</button>
-            <p id="propozo-shenim" class="fusha__ndihme">Dërgimi aktivizohet në Fazën 2, pas hyrjes në llogari.</p>
+            <button type="submit" class="butoni butoni--madh">Dërgo propozimin</button>
           </div>
         </form>
+
+        <div id="propozo-sukses" class="kutia-info propozo-sukses" tabindex="-1" hidden>
+          <h3>Propozimi u dërgua</h3>
+          <p>"<span id="propozo-sukses-titulli"></span>" pret vlerësimin e zyrtarit. Do të marrësh njoftim kur ndryshon statusi.</p>
+          <a id="propozo-sukses-harta" class="butoni butoni--dyte" href="harta.html">Shiko lagjen në hartë</a>
+        </div>
+        </div>
 
         <aside class="karta" aria-labelledby="propozo-hapat">
           <h2 id="propozo-hapat">Çka ndodh pastaj</h2>
           <ol>
-            <li>Sistemi kontrollon nëse ka propozim të ngjashëm afër.</li>
+            <li>Sistemi kontrollon nëse ka propozim të ngjashëm afër (teksti dhe vendi në hartë).</li>
             <li>Zyrtari i komunës e vlerëson koston dhe ligjshmërinë.</li>
             <li>Propozimi i pranuar hyn në votim për lagjen.</li>
             <li>Projektet fituese realizohen dhe ndiqen te faqja Realizimi.</li>
@@ -183,11 +208,15 @@
     </div>
   </footer>
 
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  <script>window.jQuery || document.write('<script src="js/vendor/jquery-3.7.1.min.js"><\/script>');</script>
+  <!-- 1. Provo ta ngarkosh nga CDN -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <!-- 2. Nëse dështoi, ngarko kopjen lokale -->
+  <script>window.jQuery || document.write('<script src="js/jquery-4.0.0.min.js"><\/script>');</script>
   <script src="js/storage.js"></script>
   <script src="js/forma.js"></script>
   <script src="js/ui.js"></script>
-  <script src="js/zeri.js"></script>
+  <script src="js/harta.js"></script>
+  <script src="js/ngjashmeria.js"></script>
+  <script src="js/propozimet.js"></script>
 </body>
 </html>
