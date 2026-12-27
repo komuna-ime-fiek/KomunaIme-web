@@ -1,0 +1,187 @@
+/* ==========================================================================
+   zeri.css — Zëri i Lagjes: buxheti dhe realizimi (Anëtari 3) · Faza 2
+   Tab-et, Sankey, treemap, kalkulatori dhe kartat e projekteve të votuara.
+   Përdoret te buxheti.html dhe realizimi.html.
+   ========================================================================== */
+
+/* --- Tab-et e buxhetit --- */
+
+.tabet-buxheti {
+  flex-wrap: wrap;
+  margin: var(--h-5) 0 var(--h-4);
+}
+
+.paneli-buxhetit > h2 {
+  margin-top: var(--h-2);
+}
+
+/* Në telefon grafiku ruan madhësinë që lexohet dhe rrëshqitet anash (overflow-x: auto) */
+.grafiku-mbajtesi {
+  position: relative;
+  overflow-x: auto;
+  padding: var(--h-3);
+  background: var(--bardhe);
+  border: 1px solid var(--kufiri);
+  border-radius: var(--rrumbullakimi);
+  box-shadow: var(--hije);
+}
+
+/* --- Sankey --- */
+
+.sankey {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+}
+
+.sankey__lidhja {
+  fill-opacity: 0.28;
+  transition: fill-opacity var(--kalimi);
+}
+
+.sankey__lidhja:hover {
+  fill-opacity: 0.6;
+}
+
+.sankey__emri {
+  font-family: var(--font);
+  font-size: 13px;
+  fill: var(--teksti);
+}
+
+.sankey__shuma {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--teksti-dyte);
+}
+
+.sankey__titulli {
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--teksti);
+}
+
+/* --- Treemap --- */
+
+.treemap {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+}
+
+.treemap__qeliza {
+  cursor: pointer;
+}
+
+.treemap__qeliza rect {
+  transition: opacity var(--kalimi);
+}
+
+.treemap__qeliza:hover rect {
+  opacity: 0.85;
+}
+
+.treemap__qeliza:focus {
+  outline: none;
+}
+
+.treemap__qeliza:focus-visible rect,
+.treemap__qeliza.e-zgjedhur rect {
+  stroke: var(--teksti);
+  stroke-width: 3;
+}
+
+.treemap__emri,
+.treemap__shuma {
+  font-family: var(--font);
+  pointer-events: none;
+}
+
+.treemap__emri {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--bardhe);
+}
+
+.treemap__shuma {
+  font-size: 12px;
+  fill: rgba(255, 255, 255, 0.9);
+}
+
+.treemap-detajet {
+  margin-top: var(--h-3);
+}
+
+/* --- Kalkulatori --- */
+
+.kalkulatori-rezultati {
+  margin-top: var(--h-4);
+  animation: shfaqje 0.35s ease both;
+}
+
+.kalkulatori__permbledhja {
+  font-size: 1.125rem;
+}
+
+/* --- Realizimi: projektet e votuara --- */
+
+.karta-realizimi {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.karta-realizimi img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.karta-realizimi__trupi {
+  padding: var(--h-4);
+}
+
+.karta-realizimi__trupi h3 {
+  margin: var(--h-2) 0 var(--h-1);
+}
+
+.hapat-e-realizimit {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--teksti-dyte);
+}
+
+/* --- Realizimi: cikli dhe progresi (Faza 4) --- */
+
+.cikli-i-votimit {
+  margin-left: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--teksti-dyte);
+}
+
+.progresi-realizimit {
+  height: 8px;
+  margin: var(--h-2) 0 var(--h-3);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sfondi);
+}
+
+.progresi-realizimit span {
+  display: block;
+  width: calc(var(--hapi, 0) / 3 * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sukses);
+  transition: width 0.6s ease;
+}
+
+#realizimi-votuara {
+  margin-top: var(--h-4);
+}
