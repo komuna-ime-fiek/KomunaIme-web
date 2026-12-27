@@ -172,7 +172,7 @@ Lista e kontrollit, 16 skenarët dhe rezultatet automatike janë te [`docs/testi
 | --- | --- | --- | --- | --- |
 | Google Chrome | Laptop | Ylli dhe Rinesi | | |
 | Mozilla Firefox | Laptop | Era | | |
-| Safari ose Chrome | Telefon | Erblina | | |
+| Safari ose Chrome | Telefon | Erblina | Chrome | Telefon | Erblina | 28.12.2026 | ✓ Punon, pa gabime |
 | Microsoft Edge | Laptop | Gjelbrimi | | |
 
 ## Fazat
